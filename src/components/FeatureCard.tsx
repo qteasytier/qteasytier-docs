@@ -213,7 +213,7 @@ export default function FeatureCard({ title, icon, delay = 0, children }: Featur
       <h3 style={{
         fontSize: '1.125rem',
         fontWeight: 600,
-        color: isDark ? '#ECFEFF' : '#164E63',
+        color: isDark ? '#E6F7FF' : '#1E6B8A',
         margin: '0 0 0.5rem 0',
       }}>
         {title}

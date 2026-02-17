@@ -5,17 +5,12 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 全局主题色 - Cyan #0891B2 */
+/* 全局主题色 - Cyan #66ccff */
 :root {
   --sl-font: 'Inter', sans-serif;
-  --sl-hue: 189;
-  --sl-saturation: 94%;
-  --sl-lightness: 36%;
-}
-
-/* Dark mode overrides */
-[data-theme='dark'] {
-  --sl-lightness: 60%; 
+  --sl-hue: 200;
+  --sl-saturation: 100%;
+  --sl-lightness: 70%;
 }
 
 /* 全局背景图 */
@@ -35,13 +30,13 @@ body::before {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(255, 255, 255, 0.7);
   pointer-events: none;
   z-index: -1;
 }
 
 [data-theme="dark"] body::before {
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.6);
 }
 
 /* ========== P0: 可访问性修复 ========== */
@@ -128,6 +123,19 @@ header {
 [data-theme="dark"] .sidebar-content .active {
   color: #22D3EE !important;
   background-color: rgba(34, 211, 238, 0.1);
+}
+
+
+/* 右侧目录栏半透明 */
+.right-sidebar {
+  background-color: rgba(255, 255, 255, 0.8) !important;
+  max-width: 20rem !important;
+  min-width: 20rem !important;
+  right: 0 !important;
+}
+
+[data-theme="dark"] .right-sidebar {
+  background-color: rgba(15, 23, 42, 0.8) !important;
 }
 
 /* Hero 图片放大 - 响应式 */

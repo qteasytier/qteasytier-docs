@@ -122,7 +122,8 @@ html[data-theme="dark"],
   width: 100%;
   table-layout: fixed;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: bold;
 }
 
 .server-table th,
