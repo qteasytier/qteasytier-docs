@@ -1,5 +1,7 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import tailwind from "@astrojs/tailwind";
+import react from "@astrojs/react";
 
 export default defineConfig({
   site: "https://qtet.070219.xyz",
@@ -10,6 +12,7 @@ export default defineConfig({
     },
   },
   integrations: [
+    react(),
     starlight({
       title: "QtEasyTier",
       favicon: "/favicon.ico",
@@ -64,5 +67,6 @@ export default defineConfig({
         },
       ],
     }),
+    tailwind({ applyBaseStyles: false }),
   ],
 });
