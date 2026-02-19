@@ -6,13 +6,15 @@ title: 公共服务器列表
 
 **此页面由[凉城听暖](https://blog.lctn.site/)大佬维护**
 
-:::tip
-- 数据并非实时更新，可能部分服务器已失效。
-- JSON 格式符合 QtEasyTier 公共服务器列表存储的json格式，您可以直接替换或添加到安装目录下的`publuicserver.json`文件中。
+:::caution[特别说明]
+1. 本页面展示的公共服务器列表由社区人士提供或收集自网络，均为非营利性无偿提供，不保证服务器的稳定性与可用性，若我国法律、政策、监管等环境发生变化，本页面及其相关功能可能会暂停或停止使用，使用前请知悉。
+2. 通过本页面或者 QtEasyTier 程序中的公共服务器列表功能获取并使用公共服务器地址即代表您同意[《服务器地址提供免责声明》](/other/disclaimer)。
+3. **严禁**将本页面收集的公共服务器地址用于任何**非法用途**（包括但不限于翻墙、攻击他人设备、传播计算机病毒等），否则您需要**自行**承担**法律责任**。
 :::
 
-- 您还可以在这个[Uptime界面](https://uptime.lctn.site/status/easytier)查看这些公共服务器的运行状态。
-- 点击<a href="/publicserver.json" download>此处</a>下载完整json文件。
+- 您可以在这个[Uptime界面](https://uptime.lctn.site/status/easytier)查看这些公共服务器的运行状态。
+- 点击<a href="/publicserver.json" download>此处</a>下载完整JSON文件，您可以替换或添加到安装目录下的publuicserver.json文件中以更新软件中的公共服务器列表页面。
+- 想要添加自己的公共服务器地址吗？请点击[此处](https://f.wps.cn/g/MDXQ4zsf/)填写表单。
 
 
 <div class="tab-container">

@@ -1,8 +1,8 @@
 ---
-title: 软件许可协议
+title: QtEasyTier 软件许可协议
+sidebar:
+  label: 软件许可协议
 ---
-
-### QtEasyTier 软件许可协议
 
 **使用本软件即表示您同意遵守以下所有条款。**
 
