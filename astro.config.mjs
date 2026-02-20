@@ -20,6 +20,15 @@ export default defineConfig({
       logo: {
         src: "./src/assets/logo.png",
       },
+      head: [
+        {
+          tag: "meta",
+          attrs: {
+            name: "baidu-site-verification",
+            content: "codeva-MBDPiOF9Zy",
+          },
+        },
+      ],
       //routeMiddleware: "./src/routeData.ts",
       defaultLocale: "root", // 可选
       locales: {
