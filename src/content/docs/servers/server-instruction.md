@@ -18,7 +18,7 @@ QtEasyTier收集了一些社区大佬创建的公共服务器，你可以选择�
 :::tip
 - 公共服务器列表并非实时更新，可能部分服务器已失效。
 - 服务器列表存储在安装目录下的`publuicserver.json`文件中,你可以手动编辑该文件来添加或删除服务器。
-- 作者会不定时在[此处](/servers/public-servers-list)更新公共服务器列表，您可以选择添加或者替换安装目录下的文件。
+- 我们会不定时在[此处](/servers/public-servers-list)更新公共服务器列表，您可以选择添加或者替换安装目录下的文件。
 :::
 
  ![serverlist.png](../assets/serverlist.png)
