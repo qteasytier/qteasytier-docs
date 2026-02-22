@@ -2,8 +2,6 @@
 @import '@fontsource/inter/600.css';
 @import '@fontsource/inter/700.css';
 
-@tailwind components;
-@tailwind utilities;
 
 /* 全局主题色 - Cyan #66ccff */
 :root {
