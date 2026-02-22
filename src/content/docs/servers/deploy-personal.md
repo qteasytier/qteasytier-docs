@@ -58,7 +58,8 @@ title: 部署个人服务器
 
 ## 使用Linux系统（无图形化界面）的服务器
 
-> 此处所述方法是通过直接下载 EasyTier 官方的二进制文件，通过配置文件来部署，而非使用Docker。
+> 此处所述方法是通过直接下载 EasyTier 官方的二进制文件，通过配置文件来部署，而非使用Docker。  
+> 本部分以 Ubuntu 24.04.3 LTS 为例。
 
 ### 下载 EasyTier 命令行程序（easytier-core）
 1. **手动下载命令行程序**
@@ -73,10 +74,10 @@ https://gh-proxy.org/https://github.com/EasyTier/EasyTier/releases/download/v2.5
 
 也可以使用 curl 命令下载：
 ```bash
-# 安装 curl (Debian)
-sudo apt update && sudo apt install curl
+# 安装 curl (Debian/Ubuntu)
+   sudo apt update && sudo apt install curl
 # 下载 easytier 压缩包到 /tmp 目录
-curl -L https://gh-proxy.org/https://github.com/EasyTier/EasyTier/releases/download/v2.5.0/easytier-linux-x86_64-v2.5.0.zip -o /tmp/easytier_tmp_install.zip
+   curl -L https://gh-proxy.org/https://github.com/EasyTier/EasyTier/releases/download/v2.5.0/easytier-linux-x86_64-v2.5.0.zip -o /tmp/easytier_tmp_install.zip
 ```
 
 :::tip
@@ -86,12 +87,12 @@ curl -L https://gh-proxy.org/https://github.com/EasyTier/EasyTier/releases/downl
  
   - 解压压缩包并移动二进制文件到/opt/easytier目录
 ```bash
-# 安装 unzip 工具
-sudo apt update && sudo apt install unzip
-# 解压到 /opt/easytier 目录
-unzip -o /tmp/easytier_tmp_install.zip -d /opt/easytier
-# 移动二进制文件到 /opt/easytier 目录
-mv /opt/easytier/easytier-linux-x86_64/* /opt/easytier/
+   # 安装 unzip 工具
+   sudo apt update && sudo apt install unzip
+   # 解压到 /opt/easytier 目录
+   unzip -o /tmp/easytier_tmp_install.zip -d /opt/easytier
+   # 移动二进制文件到 /opt/easytier 目录
+   mv /opt/easytier/easytier-linux-x86_64/* /opt/easytier/
 ```
 
 :::tip
@@ -100,19 +101,18 @@ mv /opt/easytier/easytier-linux-x86_64/* /opt/easytier/
 
   - （可选）创建配置文件文件夹与删除空文件夹
 ```bash
-mkdir /opt/easytier/config
-rm -rf /opt/easytier/easytier-linux-x86_64/
+   mkdir /opt/easytier/config
+   rm -rf /opt/easytier/easytier-linux-x86_64/
 ```
 
   - 设置执行权限
 ```bash
-sudo chmod +x /opt/easytier/easytier-core /opt/easytier/easytier-cli
+   sudo chmod +x /opt/easytier/easytier-core /opt/easytier/easytier-cli
 ```
 
   - 使用以下命令检测easytier内核版本，如果有显示则说明安装成功
 ```bash
-cd /opt/easytier/
-./easytier-core --version
+   /opt/easytier/easytier-core --version
 ```
 
 2. **一键安装脚本**
@@ -153,7 +153,9 @@ cd /opt/easytier/
 ### 生成配置文件
 
 接下来，按照 EasyTier 的配置文件格式编写 toml 配置文件。
-  - 使用一键安装脚本安装的et，请直接修改 `/opt/easytier/config/default.conf` 配置文件。
+  - 使用一键安装脚本安装的ET，可直接修改 `/opt/easytier/config/default.conf` 配置文件。
+    - 也可复制`default.conf`内容另建`server.conf` 配置文件并修改。
+    - 建议脚本安装的ET慎重使用**配置文件生成器**生成的配置，存在配置文件加载**报错**的可能！
   - 手动下载的et，请自行找一个目录存放配置文件，建议放在easytier-core所在目录附近。
 
 1. 配置文件可通过 [配置文件生成器](https://easytier.cn/web/index.html#/config_generator) 生成。
@@ -188,15 +190,24 @@ private_mode = true    # 私有模式
 
 ### 启动 EasyTier 节点
 
-对于使用一键安装脚本安装的et，直接使用以下命令即可启动 EasyTier 节点：
+对于使用一键安装脚本安装的ET，直接使用以下命令即可启动 EasyTier 节点：
 ```bash
    systemctl start easytier@default
+```
+
+对于另建`server.conf` 配置文件的ET，使用以下命令启动 EasyTier 节点：
+```bash
+   systemctl disable easytier@default && systemctl stop easytier@default
+   systemctl enable easytier@server && systemctl start easytier@server
 ```
 
 对于手动安装的core，使用以下命令即可启动 EasyTier 节点：
 ```bash
    ./easytier-core -c /path/to/your/config.toml
+   # 多配置文件启动
+   ./easytier-core -c /path/to/your/config1.toml -c /path/to/your/config2.toml
 ```
+> 多配置文件启动时，各配置监听端口及RPC端口需与其他同时启动的配置使用**不同端口**！
 
 然而，当你关闭终端后，EasyTier 会被杀死，因此我们需要将其注册到系统服务使其能够正常运行。
 > 这里以使用 systemctl 的 Linux 系统为例
