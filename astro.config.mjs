@@ -38,6 +38,11 @@ export default defineConfig({
         },
       },
 
+      // 自定义组件覆盖
+      components: {
+        Header: "./src/components/override/Header.astro",
+      },
+
       // 导航栏配置
       sidebar: [
         { slug: "docs-home" },
