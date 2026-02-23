@@ -2,16 +2,27 @@
 title: 赞助本项目
 ---
 
-项目开发不易，您的赞助是我继续维护这个项目的动力，也感谢您的支持。一杯奶茶的价格，也是对本项目持续发展的极大支持，如果您觉得本项目对您有帮助，请考虑赞助作者。<br>
+项目开发不易，您的赞助是我继续维护这个项目的动力，也感谢您的支持。一杯奶茶的价格，也是对本项目持续发展的极大支持，如果您觉得本项目对您有帮助，请考虑赞助作者。
 
-***赞助后请备注您的称呼，作者将会在合适的时机与合适的位置公布您的赞助***
+***赞助后请备注您的称呼，作者将会在下面的赞助列表中公布您的赞助***
 
-**赞助方式如下**
+**赞助方式: 微信支付、支付宝**
 
-- 微信支付
+<table style="border: none; margin-top: 0.5rem;">
+  <tr>
+    <td style="padding: 0 1rem 0 0; border: none; vertical-align: top;">
+      <img src="/donate/wechat.png" alt="WeChat" style="width: 200px; height: 200px;">
+    </td>
+    <td style="padding: 0; border: none; vertical-align: top;">
+      <img src="/donate/alipay.png" alt="Alipay" style="width: 200px; height: 200px;">
+    </td>
+  </tr>
+</table>
 
-![WeChat](../assets/wechat.png)
+### 赞助列表
 
-- 支付宝支付
+>未备注称呼的赞助者，将以“无名之辈”代替。
 
-![Alipay](../assets/alipay.png)
+| 赞助者 | 赞助金额 | 赞助者 | 赞助金额 |
+|--------|----------|--------|----------|
+| 无名之辈 | ￥0.01 | VVV | ￥10 |
