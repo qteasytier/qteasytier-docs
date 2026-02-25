@@ -1,6 +1,18 @@
 [
   {
+    "url": "tcp://public.easytier.top:11010",
+    "contributor": "EasyTier官方"
+  },
+  {
+    "url": "tcp://public2.easytier.cn:54321",
+    "contributor": "EasyTier官方"
+  },
+  {
     "url": "txt://qtet-public.070219.xyz",
+    "contributor": "QtEasyTier"
+  },
+  {
+    "url": "txt://qtet-public2.070219.xyz",
     "contributor": "QtEasyTier"
   },
   {
@@ -14,10 +26,6 @@
   {
     "url": "wss://et.foxs.de5.net:44444",
     "contributor": "凉城听暖"
-  },
-  {
-    "url": "tcp://public2.easytier.cn:54321",
-    "contributor": "EasyTier官方"
   },
   {
     "url": "tcp://et.sbgov.cn:11010",
