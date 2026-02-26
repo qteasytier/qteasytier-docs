@@ -190,3 +190,172 @@ header {
 a:not([class*="no-underline"]):hover {
   text-decoration-thickness: 2px;
 }
+
+/* ========== 首页相关链接按钮 ========== */
+.link-btn {
+  text-decoration: none;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 2px solid rgba(6, 182, 212, 0.5);
+  background: rgba(6, 182, 212, 0.1);
+  color: #0891b2;
+  font-weight: 500;
+  transition: all 0.2s;
+  backdrop-filter: blur(4px);
+}
+.link-btn:hover {
+  background: rgba(6, 182, 212, 0.2);
+  border-color: rgba(6, 182, 212, 0.8);
+}
+.link-btn-teal {
+  border-color: rgba(20, 184, 166, 0.5);
+  background: rgba(20, 184, 166, 0.1);
+  color: #0d9488;
+}
+.link-btn-teal:hover {
+  background: rgba(20, 184, 166, 0.2);
+  border-color: rgba(20, 184, 166, 0.8);
+}
+[data-theme="dark"] .link-btn {
+  border-color: rgba(34, 211, 238, 0.4);
+  background: rgba(34, 211, 238, 0.1);
+  color: #22d3ee;
+}
+[data-theme="dark"] .link-btn:hover {
+  background: rgba(34, 211, 238, 0.2);
+  border-color: rgba(34, 211, 238, 0.7);
+}
+[data-theme="dark"] .link-btn-teal {
+  border-color: rgba(45, 212, 191, 0.4);
+  background: rgba(45, 212, 191, 0.1);
+  color: #2dd4bf;
+}
+[data-theme="dark"] .link-btn-teal:hover {
+  background: rgba(45, 212, 191, 0.2);
+  border-color: rgba(45, 212, 191, 0.7);
+}
+
+/* ========== 首页联系方式区域 ========== */
+.contact-box {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(8px);
+  padding: 1rem 1rem;
+  border-radius: 0.75rem;
+  border: 2px solid rgba(226,232,240,0.8);
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+  margin: 1rem auto;
+  max-width: 9000px;
+  box-sizing: border-box;
+}
+[data-theme="dark"] .contact-box {
+  background: rgba(30,41,59,0.6);
+  border-color: rgba(71,85,105,0.6);
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+}
+.contact-link {
+  display: block;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 2px solid rgba(248,113,113,0.5);
+  background: rgba(248,113,113,0.1);
+  color: #dc2626;
+  text-decoration: none;
+  transition: all 0.2s;
+  width: fit-content;
+  max-width: 100%;
+}
+.contact-link:hover {
+  background: rgba(248,113,113,0.2);
+  border-color: rgba(248,113,113,0.8);
+}
+.contact-link-gray {
+  border-color: rgba(156,163,175,0.5);
+  background: rgba(156,163,175,0.1);
+  color: #4b5563;
+}
+.contact-link-gray:hover {
+  background: rgba(156,163,175,0.2);
+  border-color: rgba(156,163,175,0.8);
+}
+[data-theme="dark"] .contact-link {
+  border-color: rgba(248,113,113,0.4);
+  background: rgba(248,113,113,0.15);
+  color: #fca5a5;
+}
+[data-theme="dark"] .contact-link:hover {
+  background: rgba(248,113,113,0.25);
+}
+[data-theme="dark"] .contact-link-gray {
+  border-color: rgba(156,163,175,0.4);
+  background: rgba(156,163,175,0.1);
+  color: #d1d5db;
+}
+[data-theme="dark"] .contact-link-gray:hover {
+  background: rgba(156,163,175,0.2);
+}
+.contact-item {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 2px solid rgba(96,165,250,0.5);
+  background: rgba(96,165,250,0.1);
+  display: block;
+  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+}
+.contact-item-green {
+  border-color: rgba(74,222,128,0.5);
+  background: rgba(74,222,128,0.1);
+}
+[data-theme="dark"] .contact-item {
+  border-color: rgba(96,165,250,0.4);
+  background: rgba(96,165,250,0.15);
+}
+[data-theme="dark"] .contact-item-green {
+  border-color: rgba(74,222,128,0.4);
+  background: rgba(74,222,128,0.15);
+}
+.contact-item-pink {
+  border-color: rgba(236,72,153,0.5);
+  background: rgba(236,72,153,0.1);
+}
+[data-theme="dark"] .contact-item-pink {
+  border-color: rgba(236,72,153,0.4);
+  background: rgba(236,72,153,0.15);
+}
+.contact-code {
+  background: rgba(241,245,249,1);
+  padding: 0.125rem 0.375rem;
+  border-radius: 0.25rem;
+}
+[data-theme="dark"] .contact-code {
+  background: rgba(51,65,85,0.8);
+}
+.contact-small {
+  color: #6b7280;
+}
+[data-theme="dark"] .contact-small {
+  color: #9ca3af;
+}
+.contact-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  margin: 0 auto;
+}
+.contact-td {
+  vertical-align: top;
+  text-align: left;
+  padding: 1rem 1rem;
+  width: 50%;
+}
+@media (max-width: 600px) {
+  .contact-table tr {
+    display: flex;
+    flex-direction: column;
+  }
+  .contact-td {
+    width: 100%;
+    padding: 1rem 1rem;
+  }
+}
