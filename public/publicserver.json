@@ -115,12 +115,8 @@
     "url": "tcp://et.ziyii.top:11010",
     "contributor": "[海外] ziyii"
   },
-    {
-    "url": "tcp://c.oee.icu:60006",
-    "contributor": "[海外]网络收集"
-  },
   {
-    "url": "tcp://23.95.37.209:11010",
+    "url": "tcp://c.oee.icu:60006",
     "contributor": "[海外]网络收集"
   }
 ]
