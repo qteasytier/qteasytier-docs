@@ -61,8 +61,9 @@ title: 部署个人服务器
 > 本部分以 Ubuntu 24.04.3 LTS 为例。
 
 ### 下载 EasyTier 命令行程序（easytier-core）
-1. **手动下载命令行程序**
-
+> 下文中`*`代表任意文件名，`**`代表另一任意文件名
+1. ~~**手动下载命令行程序**~~
+> 该部分目前已被社区版自动安装脚本替代，仅作为脚本安装报错后自行排查参考
   - 从[EasyTier 下载地址](https://github.com/EasyTier/EasyTier/releases)中根据自身设备硬件架构获取对应版本easytier命令行程序
 > 例如，64位的AMD/Intel处理器，选择 `easytier-linux-x86_64-v2.5.0.zip`
 
@@ -115,8 +116,14 @@ sudo chmod +x /opt/easytier/easytier-core /opt/easytier/easytier-cli
 ```
 
 2. **一键安装脚本**
+   
+2.1. EasyTier 社区版（目前仅支持安装2.5.0 **amd64版**）
+```bash
+wget -O /tmp/easytier_installer.sh "https://gitee.com/zyflypzlc/easytier_installer/raw/master/easytier_installer.sh" && sudo bash /tmp/easytier_installer.sh
+```
 
-   注意：一键脚本依赖 `unzip`，如果提示没有找到 unzip ，需要先安装
+2.2. EasyTier官方脚本（目前仅支持安装2.4.5 **稳定版**）
+   注意：官方一键脚本需要先安装 `unzip`
 
 ```bash
 # 安装 unzip 工具 
@@ -124,22 +131,21 @@ sudo apt update && sudo apt install unzip
 # 一键安装脚本
 wget -O /tmp/easytier.sh "https://raw.githubusercontent.com/EasyTier/EasyTier/main/script/install.sh" && sudo bash /tmp/easytier.sh install --gh-proxy https://ghfast.top/
 ```
+2.3. 脚本执行后事项
+   脚本执行成功后，EasyTier 的二进程程序会安装到 `/opt/easytier` 目录下，配置文件位于 `/opt/easytier/config/*.conf`。
 
-   脚本执行成功后，EasyTier 的二进程程序会安装到 `/opt/easytier` 目录下，配置文件位于 `/opt/easytier/config/default.conf`。
-
-   EasyTier 会被注册为系统服务，可以通过以下命令管理：
+   EasyTier 会被注册为系统服务，可以通过以下管理管理：
 
 ```bash
-systemctl start easytier@default     # 启动
-systemctl stop easytier@default      # 停止
-systemctl status easytier@default    # 查看状态
-systemctl restart easytier@default   # 重启
+systemctl start easytier     # 启动
+systemctl stop easytier      # 停止
+systemctl status easytier    # 查看状态
+systemctl restart easytier   # 重启
 ```
+> 官方脚本的管理命令需将`easytier`替换为`easytier@配置文件名`
 > **不建议**手动更改一键安装脚本中的github加速链接！  
-
 > 一键安装脚本安装失败后重试请**先删除**/opt目录下的/easytier文件夹！  
 
-> 一键安装脚本仅支持安装**稳定版**，Pre-release版本仅支持手动安装！
 
 3. **(可选)安装 Shell 补全功能**
 
@@ -152,15 +158,15 @@ systemctl restart easytier@default   # 重启
 ### 生成配置文件
 
 接下来，按照 EasyTier 的配置文件格式编写 toml 配置文件。
-  - 使用一键安装脚本安装的ET，可直接修改 `/opt/easytier/config/default.conf` 配置文件。
-    - 也可复制`default.conf`中的内容在同一目录下另建`server.conf` 配置文件并修改。
+  - 使用一键安装脚本安装的ET，可直接修改 `/opt/easytier/config/*.conf` 配置文件。
+    - 也可复制原有`*.conf`中的内容在同一目录下另建`**.conf`并修改。
     - 建议脚本安装的ET慎重使用**配置文件生成器**生成的配置，存在配置文件加载**报错**的可能！
   - 手动下载的et，请自行找一个目录存放配置文件，建议放在easytier-core所在目录附近。
 
 1. 配置文件可通过 [配置文件生成器](https://easytier.cn/web/index.html#/config_generator) 生成。
   > 临时配置文件生成（暂时选项不全）：https://easytier.nkbpal.cn/easytier.html
 
-2. 如果配置文件生成器不可用，你也可以在 QtEasyTier 中新建一个组网，按 GUI 的步骤配置好后点击一次运行，然后在日志中找到如图所示的内容即为配置文件内容。
+1. 如果配置文件生成器不可用，你也可以在 QtEasyTier 中新建一个组网，按 GUI 的步骤配置好后点击一次运行，然后在日志中找到如图所示的内容即为配置文件内容。
 
 ![配置文件截图](assets/deploy-personal/config0.png)
 
@@ -191,15 +197,16 @@ private_mode = true    # 私有模式
 
 对于使用一键安装脚本安装的ET，直接使用以下命令即可启动 EasyTier 节点：
 ```bash
-systemctl start easytier@default
+systemctl start easytier             #社区版
+systemctl start easytier@default     #官方版
 ```
 
-对于另建`server.conf` 配置文件的ET，使用以下命令启动 EasyTier 节点：
+对于另建`**.conf` 配置文件的ET，使用以下命令启动 EasyTier 节点：
 ```bash
 # 关闭默认默认配置运行的节点
-systemctl disable easytier@default && systemctl stop easytier@default
+systemctl disable easytier@* && systemctl stop easytier@*
 # 启用并启动自定义配置文件运行的节点
-systemctl enable easytier@server && systemctl start easytier@server
+systemctl enable easytier@** && systemctl start easytier@**
 ```
 
 对于手动安装的core，使用以下命令即可启动 EasyTier 节点：
