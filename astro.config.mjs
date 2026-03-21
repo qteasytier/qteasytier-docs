@@ -59,7 +59,10 @@ export default defineConfig({
           label: "服务器指南",
           items: [
             "servers/server-instruction",
-            "servers/public-servers-list",
+            {
+              label: "公共服务器列表",
+              link: "https://uptime.lctn.site/status/easytier",
+            },
             "servers/deploy-personal",
             "servers/deploy-public",
             "servers/nat-traversal",
