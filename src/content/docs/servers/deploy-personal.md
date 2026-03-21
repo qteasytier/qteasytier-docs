@@ -117,10 +117,11 @@ sudo chmod +x /opt/easytier/easytier-core /opt/easytier/easytier-cli
 
 2. **一键安装脚本**
    
-2.1. EasyTier 社区版（目前仅支持安装2.5.0 **amd64版**）
+2.1. EasyTier 社区版
 ```bash
 wget -O /tmp/easytier_installer.sh "https://gitee.com/zyflypzlc/easytier_installer/raw/master/easytier_installer.sh" && sudo bash /tmp/easytier_installer.sh
 ```
+> 社区版脚本安装后配置文件中未包含[公共服务器](https://qtet.070219.xyz/servers/public-servers-list/)，如有需要请**自行添加**。
 
 2.2. EasyTier官方脚本（目前仅支持安装2.4.5 **稳定版**）
    注意：官方一键脚本需要先安装 `unzip`
