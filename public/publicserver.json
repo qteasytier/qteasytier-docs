@@ -8,7 +8,7 @@
     "contributor": "EasyTier官方（暂停使用）"
   },
   {
-    "url": "txt://qtet-public.070219.xyz",
+    "url": "tcp://qteasytier.070219.xyz:32978",
     "contributor": "QtEasyTier"
   },
   {
@@ -38,10 +38,6 @@
   {
     "url": "tcp://easytier.weiai.org.cn:11010",
     "contributor": "为爱，唯爱"
-  },
-  {
-    "url": "tcp://dy-et.teleseon.com:33010",
-    "contributor": "Atomire"
   },
   {
     "url": "tcp://ramon2009.dpdns.org:11010",
@@ -92,8 +88,12 @@
     "contributor": "网络收集"
   },
   {
-    "url": "txt://qtet-public2.070219.xyz",
+    "url": "txt://qteasytier.070219.xyz",
     "contributor": "[海外] QtEasyTier"
+  },
+  {
+    "url": "tcp://jp-et.lctn.cc.cd:11010",
+    "contributor": "[海外] 凉城听暖"
   },
   {
     "url": "tcp://us.maple367.eu.org:11010",
@@ -106,10 +106,6 @@
   {
     "url": "tcp://et2.sbgov.cn:11010",
     "contributor": "[海外]折翼喵"
-  },
-  {
-    "url": "tcp://et.ziyii.top:11010",
-    "contributor": "[海外] ziyii"
   },
   {
     "url": "tcp://c.oee.icu:60006",
