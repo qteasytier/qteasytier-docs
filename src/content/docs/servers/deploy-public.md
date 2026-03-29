@@ -48,7 +48,7 @@ easytier-core --relay-all-peer-rpc --relay-network-whitelist xxxxxx
 #!/bin/bash
 PROCESS_NAME="easytier-core"
 # 要执行的完整命令(这里替换为你实际要运行的命令)
-FULL_COMMAND="easytier-core --listeners tcp://0.0.0.0:11010 --relay-all-peer-rpc --relay-network-whitelist xxxxxx"......
+FULL_COMMAND="easytier-core --listeners tcp://0.0.0.0:11010 --relay-all-peer-rpc --relay-network-whitelist xxxxxx......"
 
 if pgrep -x "$PROCESS_NAME" > /dev/null
 then
