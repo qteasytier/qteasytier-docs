@@ -91,24 +91,34 @@ STUN功能提供的端口穿透仅用于体验，无法保证端口变化的频�
 
 > 服务端的启动方法与前文相同，不再赘述
 
-1. 成功实现STUN内网穿透
-![STUN内网穿透效果图](assets/nat-traversal/et-stun1.png)
-   - 以下为参考配置：
+1. **检测自己的NAT类型**
+2. **设置DMZ或UPNP**
+3. **创建穿透端口**
+（1） TCP穿透
+在 `lucky -> 内网穿透 -> STUN内网穿透` 下创建一条新的穿透规则，穿透协议选择为IPV4-TCP。
+    - 穿透通道本地端口可为 0 （随机端口），也可手动指定一个大于10240的未使用端口（推荐）；
+    - 目标地址填写设备的ip地址（不可为127.0.0.0/8）;
+    - 目标端口为对应的EasyTier监听端口。
 ![stun参考配置](assets/nat-traversal/et-stun2.png)
-2. 通过动态域名(DDNS)绑定家庭宽带公网Ipv4地址
-3. 获取STUN内网穿透端口变化
-   - （不推荐）[使用邮件通知端口变化情况](https://www.bilibili.com/read/cv34705222/?from=readlist&opus_fallback=1)
-   - （推荐）[使用lucky-DDNS配置传递IP及端口变化](https://www.bilibili.com/read/cv41904858/?from=readlist&opus_fallback=1)
-   - 通过HTML网页、使用Cloudflare的重定向规则等方法通知端口变化情况
-4. 通过DNS的TXT记录传递IP及端口
-   - 记录名称：要更新的域名
-   - 选择记录类型：TXT
-   - 记录内容：填写要添加到TXT记录中的内容 如：tcp://{STUN_规则名_ADDR}
-![DDNS配置效果图](assets/nat-traversal/et-DDNS1.png)
-   - 以下为参考配置：
+（2） UDP穿透
+    - udp穿透和tcp的内容一致，只不过穿透类型改成了UDP而已。
+（3） 手动设置
+    - 不使用Lucky内置端口转发，改为手动开启对应的防火墙和端口转发，从而提高转发效率。
+4. **成功实现STUN内网穿透**
+![STUN内网穿透效果图](assets/nat-traversal/et-stun1.png)
+5. **固定穿透stun端口**
+Easytier支持通过DNS的TXT记录、SRV记录和HTTP(s)请求获取链接，从而获取对端设备的IP+端口号，因此我们可以在 `lucky -> 动态域名` 创建对应的解析记录或者 `lucky -> Web服务` 实现动态解析地址。
+（1） TXT记录
+在 `lucky->动态域名->添加ddns记录` 添加一个txt记录，记录名为要更新的域名，记录类型为TXT，记录内容为lucky的全局变量 `tcp://{STUN_规则名_ADDR}`
 ![DDNS-TXT参考配置](assets/nat-traversal/et-DDNS2.png)
-> 优点：简单易行
-> 缺点：DNS记录在全球范围内的传递需要时间，根据各地运营商DNS同步策略而定，一般不超过30分钟。
+![DDNS配置效果图](assets/nat-traversal/et-DDNS1.png)
+（2） SRV记录
+配置和灵活性没有TXT高，因此这里不展开说明如何实现，如果有需要可以参考ie-12大佬的[教程](https://www.bilibili.com/read/cv42051713/)
+（3） HTTP记录
+HTTP相较于DNS的TXT记录的优势在于动态变化的端口可以实时解析，不会因为DNS缓存导致滞后，但是前提是需要搭建好Web的反向代理和STUN穿透。
+
+在 `lucky -> Web服务 -> 添加子规则` 创建一个站点，服务类型选择为文本输出，前端地址设置为你的域名解析地址，这里的地址可以和你的TXT记录一致，因为一个是A/AAAA记录，另一个是TXT记录，两者不冲突。
+![HTTP(s)参考配置](assets/nat-traversal/et-stun3.png)
 
 ### 连接服务器
 1. 将STUN穿透地址及端口填入服务器栏
