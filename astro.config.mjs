@@ -40,6 +40,7 @@ export default defineConfig({
 
       // 自定义组件覆盖
       components: {
+        Head: "./src/components/override/Head.astro",
         Header: "./src/components/override/Header.astro",
       },
 

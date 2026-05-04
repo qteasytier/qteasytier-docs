@@ -4,7 +4,7 @@ QtEasyTier 官方文档项目上下文指南，用于 AI 代理理解项目结�
 
 ## 项目概述
 
-本项目是 [QtEasyTier](https://gitee.com/viagrahuang/qt-easy-tier) 的官方文档网站，使用 [Astro](https://astro.build/) 框架和 [Starlight](https://starlight.astro.build/) 文档主题构建。
+本项目是 [QtEasyTier](https://gitee.com/myqfeng/qt-easy-tier) 的官方文档网站，使用 [Astro](https://astro.build/) 框架和 [Starlight](https://starlight.astro.build/) 文档主题构建。
 
 - **框架**: Astro 5.6+
 - **主题**: @astrojs/starlight 0.37+

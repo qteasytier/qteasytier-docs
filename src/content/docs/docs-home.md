@@ -13,6 +13,6 @@ QtEasyTier 致力于为用户提供更加简单，方便，高效的 EasyTier �
 - 公共节点列表：收录部分公共节点，方便用户一键添加。
 - 一键联机：联机无需复杂配置，自动生成房间号，小白也能轻松上手
 
-[![ViagraHuang/QtEasyTier](https://gitee.com/viagrahuang/qt-easy-tier/widgets/widget_card.svg?colors=393222,66ccff,e5f2ff,66ccff,393222,00aaff)](https://gitee.com/viagrahuang/qt-easy-tier)
+[![ViagraHuang/QtEasyTier](https://gitee.com/myqfeng/qt-easy-tier/widgets/widget_card.svg?colors=393222,66ccff,e5f2ff,66ccff,393222,00aaff)](https://gitee.com/myqfeng/qt-easy-tier)
 
 更多有关内容，请阅读本帮助文档

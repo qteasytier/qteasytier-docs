@@ -1,0 +1,188 @@
+---
+import DefaultHead from '@astrojs/starlight/components/Head.astro';
+import { ViewTransitions } from 'astro:transitions';
+---
+
+<DefaultHead {...Astro.props} />
+<ViewTransitions />
+
+<script is:inline>
+  (function initParticles() {
+    if (document.getElementById('particle-canvas')) return;
+
+    var canvas = document.createElement('canvas');
+    canvas.id = 'particle-canvas';
+    document.body.prepend(canvas);
+
+    var ctx = canvas.getContext('2d');
+    var width = 0;
+    var height = 0;
+    var particles = [];
+    var mouseX = -1000;
+    var mouseY = -1000;
+    var isDark = document.documentElement.dataset.theme === 'dark';
+    var animationId = 0;
+
+    var CONFIG = {
+      maxDistance: 140,
+      mouseRadius: 100,
+      particleMinSize: 1.5,
+      particleMaxSize: 2.5,
+      particleMinSpeed: 0.2,
+      particleMaxSpeed: 0.5,
+    };
+
+    function getColors() {
+      return isDark
+        ? { particle: 'rgba(34,211,238,0.7)', line: 'rgba(34,211,238,' }
+        : { particle: 'rgba(100,116,139,0.6)', line: 'rgba(100,116,139,' };
+    }
+
+    function Particle() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      var speed = CONFIG.particleMinSpeed + Math.random() * (CONFIG.particleMaxSpeed - CONFIG.particleMinSpeed);
+      var angle = Math.random() * Math.PI * 2;
+      this.vx = Math.cos(angle) * speed;
+      this.vy = Math.sin(angle) * speed;
+      this.size = CONFIG.particleMinSize + Math.random() * (CONFIG.particleMaxSize - CONFIG.particleMinSize);
+    }
+
+    Particle.prototype.update = function() {
+      var dx = mouseX - this.x;
+      var dy = mouseY - this.y;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < CONFIG.mouseRadius && dist > 0) {
+        var force = (CONFIG.mouseRadius - dist) / CONFIG.mouseRadius;
+        this.vx += (dx / dist) * force * 0.02;
+        this.vy += (dy / dist) * force * 0.02;
+      }
+      var currentSpeed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+      var maxSpeed = CONFIG.particleMaxSpeed * 1.5;
+      if (currentSpeed > maxSpeed) {
+        this.vx = (this.vx / currentSpeed) * maxSpeed;
+        this.vy = (this.vy / currentSpeed) * maxSpeed;
+      }
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < -10) this.x = width + 10;
+      if (this.x > width + 10) this.x = -10;
+      if (this.y < -10) this.y = height + 10;
+      if (this.y > height + 10) this.y = -10;
+    };
+
+    Particle.prototype.draw = function() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+      ctx.fillStyle = getColors().particle;
+      ctx.fill();
+    };
+
+    function calcParticleCount() {
+      var area = width * height;
+      return Math.max(40, Math.min(120, Math.floor(area / 12000)));
+    }
+
+    function createParticles() {
+      var count = calcParticleCount();
+      particles = [];
+      for (var i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+      var targetCount = calcParticleCount();
+      if (Math.abs(particles.length - targetCount) > 5) {
+        createParticles();
+      }
+    }
+
+    function drawLines() {
+      var colors = getColors();
+      var maxChecks = Math.min(particles.length, 50);
+      var step = Math.max(1, Math.floor(particles.length / maxChecks));
+      for (var i = 0; i < particles.length; i += step) {
+        var a = particles[i];
+        var checked = 0;
+        for (var j = i + 1; j < particles.length && checked < 15; j++) {
+          var b = particles[j];
+          var dx = a.x - b.x;
+          var dy = a.y - b.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < CONFIG.maxDistance) {
+            var opacity = (1 - dist / CONFIG.maxDistance) * 0.3;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = colors.line + opacity + ')';
+            ctx.lineWidth = 0.5;
+            ctx.stroke();
+            checked++;
+          }
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (var i = 0; i < particles.length; i++) {
+        particles[i].update();
+      }
+      drawLines();
+      for (var i = 0; i < particles.length; i++) {
+        particles[i].draw();
+      }
+      animationId = requestAnimationFrame(animate);
+    }
+
+    function onMouseMove(e) {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    }
+
+    function onMouseLeave() {
+      mouseX = -1000;
+      mouseY = -1000;
+    }
+
+    function onThemeChange() {
+      isDark = document.documentElement.dataset.theme === 'dark';
+    }
+
+    var resizeTimer;
+    function onResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 200);
+    }
+
+    function start() {
+      resize();
+      createParticles();
+
+      window.addEventListener('mousemove', onMouseMove, { passive: true });
+      window.addEventListener('mouseleave', onMouseLeave);
+      window.addEventListener('resize', onResize);
+
+      var observer = new MutationObserver(onThemeChange);
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      if (reduceMotion.matches) {
+        for (var i = 0; i < particles.length; i++) {
+          particles[i].draw();
+        }
+        drawLines();
+        return;
+      }
+
+      animate();
+    }
+
+    start();
+  })();
+</script>

@@ -1,6 +1,6 @@
 # 这是QtEasyTier官网的源码库
 
-QtEasyTier项目地址：[https://gitee.com/viagrahuang/qt-easy-tier](https://gitee.com/viagrahuang/qt-easy-tier)
+QtEasyTier项目地址：[https://gitee.com/myqfeng/qt-easy-tier](https://gitee.com/myqfeng/qt-easy-tier)
 
 ## 想为QtEasyTier的文档做贡献？
 
