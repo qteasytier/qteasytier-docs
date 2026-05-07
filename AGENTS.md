@@ -9,7 +9,7 @@ QtEasyTier 官方文档项目上下文指南，用于 AI 代理理解项目结�
 - **框架**: Astro 5.6+
 - **主题**: @astrojs/starlight 0.37+
 - **包管理器**: pnpm
-- **网站地址**: https://qtet.070219.xyz
+- **网站地址**: https://qtet.cn
 - **语言**: 简体中文 (zh-CN)
 
 ## 项目结构
