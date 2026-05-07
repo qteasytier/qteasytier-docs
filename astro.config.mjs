@@ -4,7 +4,7 @@ import tailwind from "@astrojs/tailwind";
 import react from "@astrojs/react";
 
 export default defineConfig({
-  site: "https://qtet.myqfeng.top",
+  site: "https://qtet.cn",
   image: {
     // 禁用图片优化，保持原图画质
     service: {
