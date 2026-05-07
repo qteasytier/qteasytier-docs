@@ -26,13 +26,13 @@ title: 部署个人服务器
 
 按照以上思路，我们很容易配置出一个符合要求的“服务器”节点。
 
-![1770990088337](assets/deploy-personal/1770990088337.png)
+![私有模式配置](/images/servers/deploy-personal/private-mode-config.png)
 - 开启私有模式，并设置相应的网络号和密码，这样就只有使用相同网络号和密码的设备才能连接到该节点，满足条件1,2。
 - （可选）在基础设置中，把DHCP关闭，并且不指定IP地址，这样在运行时就不会为该节点分配IP，满足条件3。
    - 由于有公网直连且不参与组网，高级设置中大部分选项无意义，可以保持默认值。
    - 但KCP和QUIC的开关可以按需打开，这决定服务器是否接受KCP/QUIC协议的流量。
 
-![1770990476094](assets/deploy-personal/1770990476094.png)
+![监听端口配置](/images/servers/deploy-personal/listen-port-config.png)
 
 - 在监听端口处选择一个未被占用的端口，比如11010。并按以下格式填好地址：
 
@@ -168,7 +168,7 @@ sudo chmod +x /opt/easytier/easytier-core /opt/easytier/easytier-cli
 
 1. 如果配置文件生成器不可用，你也可以在 QtEasyTier 中新建一个组网，按 GUI 的步骤配置好后点击一次运行，然后在日志中找到如图所示的内容即为配置文件内容。
 
-![配置文件截图](assets/deploy-personal/config0.png)
+![配置文件截图](/images/servers/deploy-personal/config-file-screenshot.png)
 
 :::caution
 不可使用 QtEasyTier 中导出的 json 配置文件，与 ET 官方的 toml 配置文件格式不同。

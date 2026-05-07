@@ -18,7 +18,7 @@ Web管理器默认占用以下端口，你也可以前往`设置`页面修改：
 3. 控制台前端端口：Web管理器前端使用的端口，默认为55667，在浏览器中登录控制台连接到此端口。
 4. 控制台 API 地址：进入登录界面时默认显示的 API Host 地址，可选使用本地地址，也可以登录到外部控制台，协议为http或https。（此选项受限于浏览器缓存，不一定能及时生效，您可以在登录页面自行修改 API Host 地址）
 
-![alt text](assets/oneclick/QQ_1772109435675.png)
+![Web管理器设置](/images/instructions/web-dashboard/dashboard-settings.png)
 
 #### 启动 Web 管理器
 
@@ -26,11 +26,11 @@ Web管理器默认占用以下端口，你也可以前往`设置`页面修改：
 然后程序会自动使用浏览器打开Web管理界面。<br>
 当然您也可以输入`http://127.0.0.1:55667`手动打开。
 
-![按钮](assets/web-dashboard/QQ_1771134444109.png)
+![启动按钮](/images/instructions/web-dashboard/start-button.png)
 
 打开Web管理界面后，会要求您进行登录，输入对应的用户名和密码即可登录。
 
-![登录](assets/web-dashboard/QQ_1771134750914.png)![登录成功](assets/web-dashboard/QQ_1771134798255.png)
+![登录页面](/images/instructions/web-dashboard/login-page.png)![登录成功](/images/instructions/web-dashboard/login-success.png)
 
 
 ### 配置网络连接到 Web 管理器
@@ -44,7 +44,7 @@ Web管理器默认占用以下端口，你也可以前往`设置`页面修改：
 - 如果勾选连接到本地地址，将连接到本地控制台的`admin`用户，该用户默认密码为`admin`。
 - 如需连接到其他用户或者外部地址请按示例格式填写`连接地址与用户名`一栏
 
-![alt text](assets/oneclick/QQ_1772109775535.png)
+![网络配置连接Web管理器](/images/instructions/web-dashboard/network-config-web.png)
 
 :::tip
 使用Web管理时，该网络配置的设置页面以及运行状态无效，请在Web管理器中进行配置与查看。

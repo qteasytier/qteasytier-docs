@@ -29,59 +29,65 @@ export default defineConfig({
           },
         },
       ],
-      //routeMiddleware: "./src/routeData.ts",
-      defaultLocale: "root", // 可选
+      defaultLocale: "root",
       locales: {
         root: {
           label: "简体中文",
-          lang: "zh-CN", // lang 是 root 语言必须的
+          lang: "zh-CN",
+        },
+        en: {
+          label: "English",
+          lang: "en",
         },
       },
-
       // 自定义组件覆盖
       components: {
         Head: "./src/components/override/Head.astro",
         Header: "./src/components/override/Header.astro",
       },
-
       // 导航栏配置
       sidebar: [
         { slug: "docs-home" },
         {
           label: "使用说明",
+          translations: { en: "Instructions" },
           items: [
-            "instructions/install",
-            "instructions/simple-using",
-            "instructions/oneclick",
-            "instructions/web-dashboard",
+            { slug: "instructions/install" },
+            { slug: "instructions/simple-using" },
+            { slug: "instructions/oneclick" },
+            { slug: "instructions/web-dashboard" },
           ],
         },
         {
           label: "服务器指南",
+          translations: { en: "Server Guide" },
           items: [
-            "servers/server-instruction",
+            { slug: "servers/server-instruction" },
             {
               label: "公共服务器列表",
+              translations: { en: "Public Server List" },
               link: "https://uptime.lctn.site/status/easytier",
             },
-            "servers/deploy-personal",
-            "servers/deploy-public",
-            "servers/nat-traversal",
+            { slug: "servers/deploy-personal" },
+            { slug: "servers/deploy-public" },
+            { slug: "servers/nat-traversal" },
           ],
         },
         {
           label: "部分使用场景",
-          items: ["using/mc"],
+          translations: { en: "Usage Scenarios" },
+          items: [{ slug: "using/mc" }],
         },
         {
           label: "其他",
+          translations: { en: "Other" },
           items: [
-              "other/disclaimer",
-              "other/license",
-              "other/privacy-policy",
-              "other/donate", 
-              "other/acknowledgments"
-            ],
+            { slug: "other/disclaimer" },
+            { slug: "other/license" },
+            { slug: "other/privacy-policy" },
+            { slug: "other/donate" },
+            { slug: "other/acknowledgments" },
+          ],
         },
       ],
     }),

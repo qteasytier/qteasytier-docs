@@ -26,7 +26,7 @@ NAT1（完全锥形NAT）是指NAT设备对所有来自同一内网IP的流量�
 1. 根据需要配置好服务端的组网参数
 2. 监听端口处可以按需填写，这里以默认的 11010 tcp 端口为例
 3. 点击运行网络即可
-![填入地址及端口](assets/nat-traversal/StartVPN.png)
+![填入地址及端口](/images/servers/nat-traversal/StartVPN.png)
 
 ### 创建FRP隧道
 
@@ -35,7 +35,7 @@ NAT1（完全锥形NAT）是指NAT设备对所有来自同一内网IP的流量�
 3. 创建FRP隧道
    由于运营商QOS以及节点设置，推荐优先选择TCP隧道
 
-![SakuraFrp-创建隧道](assets/nat-traversal/SakuraFrp-创建隧道1.png)
+![SakuraFrp-创建隧道](/images/servers/nat-traversal/SakuraFrp-创建隧道1.png)
 
 4. 修改本地IP为**局域网IP**（127.0.0.1等本地回环地址会导致组网无法连接）
 
@@ -43,11 +43,11 @@ NAT1（完全锥形NAT）是指NAT设备对所有来自同一内网IP的流量�
 建议在路由器中设置服务器节点的静态IP，避免IP动态变化导致隧道失效
 :::
 
-![修改本地IP](assets/nat-traversal/SakuraFrp-创建隧道2.png)
+![修改本地IP](/images/servers/nat-traversal/SakuraFrp-创建隧道2.png)
 
 5. 修改本地端口为你在QtEasyTier中配置的监听端口（默认为11010）
 
-![创建隧道效果图](assets/nat-traversal/SakuraFrp-创建隧道3.png)
+![创建隧道效果图](/images/servers/nat-traversal/SakuraFrp-创建隧道3.png)
 
 #### 节点选择建议
 
@@ -62,11 +62,11 @@ NAT1（完全锥形NAT）是指NAT设备对所有来自同一内网IP的流量�
 ### 启动FRP隧道
 
 1. 根据设备下载合适的二次开发**启动器**或***frpc***
-![下载软件](assets/nat-traversal/SakuraFrp-下载软件.png)
+![下载软件](/images/servers/nat-traversal/SakuraFrp-下载软件.png)
 2. 配置启动器（根据引导操作，不详述）
 3. 启动隧道
 4. 查看FRP日志，从中获取FRP穿透地址及端口
-![FRP日志](assets/nat-traversal/SakuraFrp-启动隧道.png)
+![FRP日志](/images/servers/nat-traversal/SakuraFrp-启动隧道.png)
 5. 进行组网时，服务器一栏填写FRP穿透地址及端口即可
 
 :::tip
@@ -99,32 +99,32 @@ STUN功能提供的端口穿透仅用于体验，无法保证端口变化的频�
     - 穿透通道本地端口可为 0 （随机端口），也可手动指定一个大于10240的未使用端口（推荐）；
     - 目标地址填写设备的ip地址（不可为127.0.0.0/8）;
     - 目标端口为对应的EasyTier监听端口。
-![stun参考配置](assets/nat-traversal/et-stun2.png)
+![stun参考配置](/images/servers/nat-traversal/et-stun2.png)
 （2） UDP穿透
     - udp穿透和tcp的内容一致，只不过穿透类型改成了UDP而已。
 （3） 手动设置
     - 不使用Lucky内置端口转发，改为手动开启对应的防火墙和端口转发，从而提高转发效率。
 4. **成功实现STUN内网穿透**
-![STUN内网穿透效果图](assets/nat-traversal/et-stun1.png)
+![STUN内网穿透效果图](/images/servers/nat-traversal/et-stun1.png)
 5. **固定穿透stun端口**
 Easytier支持通过DNS的TXT记录、SRV记录和HTTP(s)请求获取链接，从而获取对端设备的IP+端口号，因此我们可以在 `lucky -> 动态域名` 创建对应的解析记录或者 `lucky -> Web服务` 实现动态解析地址。
 （1） TXT记录
 在 `lucky->动态域名->添加ddns记录` 添加一个txt记录，记录名为要更新的域名，记录类型为TXT，记录内容为lucky的全局变量 `tcp://{STUN_规则名_ADDR}`
-![DDNS-TXT参考配置](assets/nat-traversal/et-DDNS2.png)
-![DDNS配置效果图](assets/nat-traversal/et-DDNS1.png)
+![DDNS-TXT参考配置](/images/servers/nat-traversal/et-DDNS2.png)
+![DDNS配置效果图](/images/servers/nat-traversal/et-DDNS1.png)
 （2） SRV记录
 配置和灵活性没有TXT高，因此这里不展开说明如何实现，如果有需要可以参考ie-12大佬的[教程](https://www.bilibili.com/read/cv42051713/)
 （3） HTTP记录
 HTTP相较于DNS的TXT记录的优势在于动态变化的端口可以实时解析，不会因为DNS缓存导致滞后，但是前提是需要搭建好Web的反向代理和STUN穿透。
 
 在 `lucky -> Web服务 -> 添加子规则` 创建一个站点，服务类型选择为文本输出，前端地址设置为你的域名解析地址，这里的地址可以和你的TXT记录一致，因为一个是A/AAAA记录，另一个是TXT记录，两者不冲突。
-![HTTP(s)参考配置](assets/nat-traversal/et-stun3.png)
+![HTTP(s)参考配置](/images/servers/nat-traversal/et-stun3.png)
 
 ### 连接服务器
 1. 将STUN穿透地址及端口填入服务器栏
 2. 或将TXT记录填入服务器栏
 2. 启动组网
-![填入TXT记录](assets/nat-traversal/启动组网3.png)
+![填入TXT记录](/images/servers/nat-traversal/启动组网3.png)
 
 :::tip
 与Frp不同，STUN穿透相当于想办法将内网端口直接暴露到公网，上线取决于宽带速率，当需要将本机也加入组网时无需分离客户端和服务端。

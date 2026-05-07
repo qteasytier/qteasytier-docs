@@ -21,7 +21,7 @@ QtEasyTier收集了一些社区大佬创建的公共服务器，你可以选择�
 - 我们会不定时在[此处](/servers/public-servers-list)更新公共服务器列表，您可以选择添加或者替换安装目录下的文件。
 :::
 
- ![serverlist.png](../assets/serverlist.png)
+ ![服务器列表](/images/servers/server-list.png)
 
  ## 自己部署服务器
 

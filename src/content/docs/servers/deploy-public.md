@@ -12,7 +12,7 @@ title: 部署公共服务器
 > 在本节中，将会以雨云云应用为例，展示如何部署公共服务器。
 
 1. 登录雨云云应用控制台，点击创建应用，在应用商店找到 EasyTier 应用，点击部署，选择最新的web版本，其他选项按需调整，一般默认即可。
-![安装云应用](assets/deploy-public/cloud-app.png)
+![安装云应用](/images/servers/deploy-public/cloud-app.png)
 
 2. 等待安装完成后，进入该应用的控制台。
 
@@ -32,7 +32,7 @@ easytier-core --relay-all-peer-rpc --relay-network-whitelist xxxxxx
 ```
 
 4. 根据你开放的端口和协议，在服务一栏中添加对应端口和协议。
-![开放服务端口](assets/deploy-public/cloud-app3.png)
+![开放服务端口](/images/servers/deploy-public/cloud-app3.png)
 
 他人使用对应的IP地址和端口即可连接到你的服务器节点。
 
@@ -41,7 +41,7 @@ easytier-core --relay-all-peer-rpc --relay-network-whitelist xxxxxx
 上述方法虽然能成功运行节点，但每次重启应用都要手动操作会比较麻烦，因此可以添加定时任务，使其自动启动节点。
 
   - 在实例的定时任务页面中点击添加任务名称任取，周期可以选半个小时或者一个小时左右。
-  ![定时任务](assets/deploy-public/cloud-app4.png)
+  ![定时任务](/images/servers/deploy-public/cloud-app4.png)
   - 任务选shell，应用选择EasyTier，脚本输入以下内容。
 
 ```shell
@@ -93,13 +93,13 @@ exit 0
 ### zeabur搭建方法
 
 - 点击创建项目。
-![创建项目](assets/deploy-public/docker0.png)
+![创建项目](/images/servers/deploy-public/docker0.png)
 
 - 免费试用集群，选腾讯，延迟都是 100-300左右，然后创建项目。
-![选项](assets/deploy-public/docker1.png)
+![选项](/images/servers/deploy-public/docker1.png)
 
 - 点部署新服务，点Docker容器镜像。
-![选项](assets/deploy-public/docker2.png)
+![选项](/images/servers/deploy-public/docker2.png)
 
 - 配置好对应选项
   - docker镜像填easytier/easytier
@@ -130,7 +130,7 @@ exit 0
   - Image: 填官方docker镜像即可`easytier/easytier`
   - Usage: 就是cpu的频率和内存容量的设置, 给cpu 0.1 内存给64M即可, 这只是不转发流量的情况下够用, 根据实际需求调整配置
   - Network: 设置端口和域名的 可以添加自己的域名
-  ![claw](assets/deploy-public/claw1.png)
+  ![claw](/images/servers/deploy-public/claw1.png)
 
 > 这里calw免费计划的限制tcp/udp只能开放一个，https grpcs wss这三种协议没有限制
 
@@ -139,7 +139,7 @@ exit 0
   ```bash
   easytier-core --xxxxxx
   ```
- ![claw](assets/deploy-public/claw2.png)
+ ![claw](/images/servers/deploy-public/claw2.png)
 
 点Deploy Application创建容器即可
 如果没启动成功就是镜像没拉取下来claw的老毛病

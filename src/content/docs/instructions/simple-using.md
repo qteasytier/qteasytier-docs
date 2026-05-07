@@ -14,7 +14,7 @@ title: 快速上手
   - 注意：网络号和密码是他人加入组网的凭证，请尽可能设置复杂，务必妥善保管
 :::
 
-![添加组网1.png](./assets/simple-using/add1.png)
+![添加组网1](/images/instructions/simple-using/add-network-1.png)
 
 #### 添加服务器地址
 
@@ -28,11 +28,11 @@ title: 快速上手
   - 服务器地址的格式一般为 ：协议://地址:端口号，如默认的官方服务器所示，协议一般填tcp或者udp。
   - *有关服务器的更多信息请前往[服务器说明](/servers/server-instruction)*
 
-![添加组网2.png](../assets/addnetwork2.png)
+![添加组网2](/images/instructions/simple-using/add-network-2.png)
 
 - 然后，您就可以点击 "运行网络" 按钮启动网络连接，在运行状态窗口可以查看加入网络的节点列表。
 
-![添加组网3.png](../assets/addnetwork3.png)
+![添加组网3](/images/instructions/simple-using/add-network-3.png)
 
 - 如果出错，可以在运行日志窗口查看错误信息，进行排查和解决。
 - 此外，QtEasyTier允许你创建多个网络配置，每个网络配置可以独立运行，互不干扰，再您了解更多EasyTier的相关知识后，您可以根据需要在高级设置页面自定义网络配置，实现更多功能。
@@ -45,7 +45,7 @@ title: 快速上手
 注意：便携版为了不污染系统环境，不支持设置开机自启
 :::
 
-![设置1.png](../assets/%E8%AE%BE%E7%BD%AE1.png)
+![开机自启设置](/images/instructions/simple-using/settings-auto-start.png)
 
 > 当前版本中，“自动运行上次关闭前未退出的网络”已更名为“自动回连”
 
