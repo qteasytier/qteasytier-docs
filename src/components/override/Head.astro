@@ -7,14 +7,9 @@ import { ViewTransitions } from 'astro:transitions';
 <ViewTransitions />
 
 <script is:inline>
-  (function initParticles() {
-    if (document.getElementById('particle-canvas')) return;
-
-    var canvas = document.createElement('canvas');
-    canvas.id = 'particle-canvas';
-    document.body.prepend(canvas);
-
-    var ctx = canvas.getContext('2d');
+  (function() {
+    var canvas = null;
+    var ctx = null;
     var width = 0;
     var height = 0;
     var particles = [];
@@ -22,14 +17,16 @@ import { ViewTransitions } from 'astro:transitions';
     var mouseY = -1000;
     var isDark = document.documentElement.dataset.theme === 'dark';
     var animationId = 0;
+    var eventsBound = false;
+    var resizeTimer;
 
     var CONFIG = {
       maxDistance: 140,
       mouseRadius: 100,
       particleMinSize: 1.5,
       particleMaxSize: 2.5,
-      particleMinSpeed: 0.2,
-      particleMaxSpeed: 0.5,
+      particleMinSpeed: 0.08,
+      particleMaxSpeed: 0.2,
     };
 
     function getColors() {
@@ -154,17 +151,38 @@ import { ViewTransitions } from 'astro:transitions';
       isDark = document.documentElement.dataset.theme === 'dark';
     }
 
-    var resizeTimer;
     function onResize() {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(resize, 200);
     }
 
-    function start() {
+    function cleanup() {
+      if (animationId) {
+        cancelAnimationFrame(animationId);
+        animationId = 0;
+      }
+      if (resizeTimer) {
+        clearTimeout(resizeTimer);
+        resizeTimer = null;
+      }
+      var old = document.getElementById('particle-canvas');
+      if (old) old.remove();
+      canvas = null;
+      ctx = null;
+      particles = [];
+    }
+
+    function init() {
       if (!document.body) {
-        document.addEventListener('DOMContentLoaded', start);
+        document.addEventListener('DOMContentLoaded', init);
         return;
       }
+
+      cleanup();
+
+      canvas = document.createElement('canvas');
+      canvas.id = 'particle-canvas';
+      ctx = canvas.getContext('2d');
 
       canvas.style.position = 'fixed';
       canvas.style.top = '0';
@@ -176,12 +194,16 @@ import { ViewTransitions } from 'astro:transitions';
       resize();
       createParticles();
 
-      window.addEventListener('mousemove', onMouseMove, { passive: true });
-      window.addEventListener('mouseleave', onMouseLeave);
-      window.addEventListener('resize', onResize);
+      if (!eventsBound) {
+        window.addEventListener('mousemove', onMouseMove, { passive: true });
+        window.addEventListener('mouseleave', onMouseLeave);
+        window.addEventListener('resize', onResize);
 
-      var observer = new MutationObserver(onThemeChange);
-      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        var observer = new MutationObserver(onThemeChange);
+        observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+        eventsBound = true;
+      }
 
       var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       if (reduceMotion.matches) {
@@ -195,6 +217,8 @@ import { ViewTransitions } from 'astro:transitions';
       animate();
     }
 
-    start();
+    init();
+
+    document.addEventListener('astro:after-swap', init);
   })();
 </script>

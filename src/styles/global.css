@@ -171,28 +171,36 @@ img {
   }
 }
 
-/* Sidebar - 半透明背景 */
+/* Sidebar - 毛玻璃效果 */
 .sidebar-pane, #starlight__sidebar, .right-sidebar {
-    background-color: rgba(255, 255, 255, 0.8) !important;
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-right: 1px solid rgba(226, 232, 240, 0.5);
 }
 
 [data-theme="dark"] .sidebar-pane, 
 [data-theme="dark"] #starlight__sidebar, 
 [data-theme="dark"] .right-sidebar {
-    background-color: rgba(15, 23, 42, 0.8) !important;
+    background-color: rgba(15, 23, 42, 0.65) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-right: 1px solid rgba(51, 65, 85, 0.5);
 }
 
-/* Header - 半透明背景 */
+/* Header - 毛玻璃效果 */
 header {
-    background-color: rgba(255, 255, 255, 0.8) !important;
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(226, 232, 240, 0.5);
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 [data-theme="dark"] header {
-    background-color: rgba(15, 23, 42, 0.8) !important;
+    background-color: rgba(15, 23, 42, 0.65) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid rgba(51, 65, 85, 0.5);
 }
 
@@ -238,16 +246,20 @@ header {
 }
 
 
-/* 右侧目录栏半透明 */
+/* 右侧目录栏毛玻璃 */
 .right-sidebar {
-  background-color: rgba(255, 255, 255, 0.8) !important;
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   max-width: 20rem !important;
   min-width: 20rem !important;
   right: 0 !important;
 }
 
 [data-theme="dark"] .right-sidebar {
-  background-color: rgba(15, 23, 42, 0.8) !important;
+  background-color: rgba(15, 23, 42, 0.65) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* ========== Hero 入场动画 ========== */
@@ -398,10 +410,18 @@ a.site-title:focus-visible {
   opacity: 0.85;
 }
 
+/* 搜索框 - 毛玻璃效果 */
 button[data-open-modal] {
+  background-color: rgba(255, 255, 255, 0.65) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: border-color var(--tt-transition-fast) var(--tt-easing),
               background-color var(--tt-transition-fast) var(--tt-easing),
               color var(--tt-transition-fast) var(--tt-easing);
+}
+
+[data-theme="dark"] button[data-open-modal] {
+  background-color: rgba(15, 23, 42, 0.65) !important;
 }
 
 starlight-theme-select select,

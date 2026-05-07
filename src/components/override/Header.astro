@@ -22,6 +22,31 @@ const shouldRenderSearch =
 		{shouldRenderSearch && <Search />}
 	</div>
 	<div class="sl-hidden md:sl-flex print:hidden right-group">
+		<div class="top-links">
+			<a href="https://gen.qtet.cn" target="_blank" class="top-link-item config">
+				<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="top-link-icon">
+					<line x1="4" y1="21" x2="4" y2="14"></line>
+					<line x1="4" y1="10" x2="4" y2="3"></line>
+					<line x1="12" y1="21" x2="12" y2="12"></line>
+					<line x1="12" y1="8" x2="12" y2="3"></line>
+					<line x1="20" y1="21" x2="20" y2="16"></line>
+					<line x1="20" y1="12" x2="20" y2="3"></line>
+					<line x1="2" y1="14" x2="6" y2="14"></line>
+					<line x1="10" y1="8" x2="14" y2="8"></line>
+					<line x1="18" y1="16" x2="22" y2="16"></line>
+				</svg>
+				<span>ET配置文件生成</span>
+			</a>
+			<a href="https://info.qtet.cn" target="_blank" class="top-link-item services">
+				<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="top-link-icon">
+					<rect x="3" y="3" width="7" height="7"></rect>
+					<rect x="14" y="3" width="7" height="7"></rect>
+					<rect x="14" y="14" width="7" height="7"></rect>
+					<rect x="3" y="14" width="7" height="7"></rect>
+				</svg>
+				<span>更多服务</span>
+			</a>
+		</div>
 		<a href="/instructions/install/" class="download-btn">
 			<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="download-icon">
 				<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -66,6 +91,42 @@ const shouldRenderSearch =
 			content: '';
 			height: 2rem;
 			border-inline-end: 1px solid var(--sl-color-gray-5);
+		}
+
+		.top-links {
+			display: flex;
+			align-items: center;
+			gap: 0.75rem;
+			position: relative;
+			padding-inline-end: 0.75rem;
+		}
+		.top-links::after {
+			content: '';
+			height: 1.25rem;
+			border-inline-end: 1px solid var(--sl-color-gray-5);
+		}
+		.top-link-item {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+			font-size: 0.875rem;
+			font-weight: 500;
+			color: var(--sl-color-gray-3);
+			text-decoration: none;
+			white-space: nowrap;
+			transition: color 0.15s ease;
+		}
+		.top-link-item:hover {
+			color: var(--sl-color-text-accent);
+		}
+		.top-link-item.config .top-link-icon {
+			color: #f59e0b;
+		}
+		.top-link-item.services .top-link-icon {
+			color: #06b6d4;
+		}
+		.top-link-icon {
+			flex-shrink: 0;
 		}
 
 		.download-btn {
