@@ -63,14 +63,14 @@ export default defineConfig({
           translations: { en: "Server Guide" },
           items: [
             { slug: "servers/server-instruction" },
-            {
-              label: "公共服务器列表",
-              translations: { en: "Public Server List" },
-              link: "https://uptime.lctn.site/status/easytier",
-            },
             { slug: "servers/deploy-personal" },
             { slug: "servers/deploy-public" },
             { slug: "servers/nat-traversal" },
+            {
+              label: "Uptime监测列表",
+              translations: { en: "Public Server List" },
+              link: "https://uptime.lctn.site/status/easytier",
+            },
           ],
         },
         {
