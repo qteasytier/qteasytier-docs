@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QtEasyTier 旧版联机码工具</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #eff2f6;
+      --panel: #ffffff;
+      --text: #1f2328;
+      --muted: #667085;
+      --accent: #2a6df4;
+      --accent-2: #107c41;
+      --border: #cfd6df;
+      --border-strong: #b7c0cb;
+      --danger: #c43d3d;
+      --ok: #107c41;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .dual {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .group {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: #fafbfc;
+    }
+
+    .group h3 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    input, textarea {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 10px;
+      font-size: 14px;
+      outline: none;
+      box-shadow: inset 0 1px 1px rgba(15, 23, 42, 0.03);
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .result-display {
+      margin-top: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 12px 14px;
+      line-height: 1.7;
+      min-height: 58px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+      font-feature-settings: "zero" 1, "liga" 0;
+      font-variant-ligatures: none;
+      letter-spacing: .02em;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .result-line {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+
+    .result-label {
+      color: var(--muted);
+      min-width: 72px;
+      flex: 0 0 auto;
+    }
+
+    .result-value {
+      color: var(--text);
+      font-weight: 600;
+      letter-spacing: .03em;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(42, 109, 244, .15);
+    }
+
+    .row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color .15s ease, border-color .15s ease, transform .06s ease;
+    }
+
+    button:active { transform: translateY(1px); }
+    .primary { background: var(--accent); color: #fff; }
+    .primary:hover { background: #1f5ed8; }
+    .success { background: var(--accent-2); color: #fff; }
+    .success:hover { background: #0e6a39; }
+    .ghost { background: #f6f8fb; color: var(--text); border: 1px solid var(--border); }
+    .ghost:hover { background: #edf1f6; }
+
+    .result {
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15,23,42,.75);
+      padding: 12px 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+      min-height: 58px;
+    }
+
+    .hint {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .status-ok { color: var(--ok); }
+    .status-bad { color: var(--danger); }
+
+    .footer {
+      margin-top: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    code {
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: #eef2f7;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .statusbar {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 760px) {
+      body { padding: 12px; }
+      .dual { grid-template-columns: 1fr; }
+      .actions { justify-content: stretch; flex-wrap: wrap; }
+      .actions button { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1>旧版联机码工具</h1>
+      <p class="sub">按旧版 QtEasyTier 程序同样的规则生成和解码联机码。</p>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>联机码处理</h2>
+        <div class="dual">
+          <div class="group">
+            <h3>生成</h3>
+            <label for="networkName">网络名称</label>
+            <input id="networkName" type="text" placeholder="QtET-OneClick-QExxxxx" />
+
+            <label for="password">密码</label>
+            <input id="password" type="text" placeholder="8 位密码" />
+
+            <div class="actions">
+              <button class="ghost" id="randomBtn">随机凭证</button>
+              <button class="primary" id="encodeBtn">生成联机码</button>
+            </div>
+
+            <label for="codeOut">联机码</label>
+            <textarea id="codeOut" readonly placeholder="生成后显示在这里"></textarea>
+          </div>
+
+          <div class="group">
+            <h3>解码</h3>
+            <label for="codeIn">联机码</label>
+            <textarea id="codeIn" placeholder="例如：LFCY-WUTU-..."></textarea>
+
+            <div class="actions">
+              <button class="ghost" id="fillExampleBtn">填入示例</button>
+              <button class="success" id="decodeBtn">解码</button>
+            </div>
+
+            <label for="decodeOut">结果</label>
+            <div id="decodeOut" class="result-display" aria-live="polite">解码结果会显示在这里</div>
+          </div>
+        </div>
+
+        <div id="decodeStatus" class="statusbar">提示：页面只做编码和解码，不会启动 EasyTier。</div>
+      </section>
+
+      <section class="card">
+        <h2>说明</h2>
+        <div class="footer">
+          1. 房主模式下网络名格式为 <code>QtET-OneClick-</code> + 7 字节原始数据，前两字节固定为 <code>QE</code>。<br>
+          2. 联机码是自定义 Base32 编码后的可读字符串。<br>
+          3. 这个页面只负责生成和反解，不会启动 EasyTier。
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const BASE32_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    const ROOM_PREFIX = "QtET-OneClick-";
+    const CHARSET = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789*&#$!";
+
+    function base32Encode(bytes) {
+      let result = "";
+      let buffer = 0;
+      let bitsLeft = 0;
+
+      for (const byte of bytes) {
+        buffer = (buffer << 8) | byte;
+        bitsLeft += 8;
+
+        while (bitsLeft >= 5) {
+          result += BASE32_CHARS[(buffer >> (bitsLeft - 5)) & 31];
+          bitsLeft -= 5;
+        }
+      }
+
+      if (bitsLeft > 0) {
+        result += BASE32_CHARS[(buffer << (5 - bitsLeft)) & 31];
+      }
+
+      return result;
+    }
+
+    function base32Decode(text) {
+      const bytes = [];
+      let buffer = 0;
+      let bitsLeft = 0;
+
+      for (const rawChar of text) {
+        if (rawChar === "=") continue;
+        const value = BASE32_CHARS.indexOf(rawChar.toUpperCase());
+        if (value === -1) continue;
+
+        buffer = (buffer << 5) | value;
+        bitsLeft += 5;
+
+        if (bitsLeft >= 8) {
+          bytes.push((buffer >> (bitsLeft - 8)) & 255);
+          bitsLeft -= 8;
+        }
+      }
+
+      return new Uint8Array(bytes);
+    }
+
+    function encodeUtf8(text) {
+      return new TextEncoder().encode(text);
+    }
+
+    function decodeUtf8(bytes) {
+      return new TextDecoder().decode(bytes);
+    }
+
+    function randomChar() {
+      return CHARSET[Math.floor(Math.random() * CHARSET.length)];
+    }
+
+    function generateRoomCredentials() {
+      let networkPure = "QE";
+      for (let i = 0; i < 5; i++) networkPure += randomChar();
+
+      let password = "";
+      for (let i = 0; i < 8; i++) password += randomChar();
+
+      return {
+        networkName: ROOM_PREFIX + networkPure,
+        password,
+      };
+    }
+
+    function encodeConnectionCode(networkName, password) {
+      const pureName = networkName.replace(ROOM_PREFIX, "");
+      const networkBytes = encodeUtf8(pureName);
+      const passwordBytes = encodeUtf8(password);
+
+      if (networkBytes.length < 2 || networkBytes[0] !== 81 || networkBytes[1] !== 69) {
+        return "";
+      }
+
+      const encodedNetwork = base32Encode(networkBytes);
+      const encodedPassword = base32Encode(passwordBytes);
+
+      if (encodedNetwork.length !== 12 || encodedPassword.length !== 13) {
+        return "";
+      }
+
+      return [
+        encodedNetwork.slice(0, 4),
+        encodedNetwork.slice(4, 8),
+        encodedNetwork.slice(8, 12),
+        encodedPassword.slice(0, 5),
+        encodedPassword.slice(5, 10),
+        encodedPassword.slice(10, 13),
+      ].join("-").toUpperCase();
+    }
+
+    function decodeConnectionCode(code) {
+      const clean = code.replace(/[^A-Za-z2-9]/g, "").toUpperCase();
+      if (clean.length !== 25) return null;
+
+      const encodedNetwork = clean.slice(0, 12);
+      const encodedPassword = clean.slice(12);
+      const networkBytes = base32Decode(encodedNetwork);
+      const passwordBytes = base32Decode(encodedPassword);
+
+      if (networkBytes.length !== 7 || passwordBytes.length !== 8) return null;
+      if (networkBytes[0] !== 81 || networkBytes[1] !== 69) return null;
+
+      return {
+        networkName: ROOM_PREFIX + decodeUtf8(networkBytes),
+        password: decodeUtf8(passwordBytes),
+      };
+    }
+
+    function setStatus(text, ok) {
+      const el = document.getElementById("decodeStatus");
+      el.textContent = text;
+      el.className = ok ? "hint status-ok" : "hint status-bad";
+    }
+
+    document.getElementById("randomBtn").addEventListener("click", () => {
+      const creds = generateRoomCredentials();
+      document.getElementById("networkName").value = creds.networkName;
+      document.getElementById("password").value = creds.password;
+      document.getElementById("codeOut").value = encodeConnectionCode(creds.networkName, creds.password);
+      setStatus("已生成随机房主凭证。", true);
+    });
+
+    document.getElementById("encodeBtn").addEventListener("click", () => {
+      const networkName = document.getElementById("networkName").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const code = encodeConnectionCode(networkName, password);
+
+      if (!code) {
+        document.getElementById("codeOut").value = "";
+        setStatus("编码失败：请确认网络名以 `QtET-OneClick-` 开头，且前两字节为 `QE`。", false);
+        return;
+      }
+
+      document.getElementById("codeOut").value = code;
+      setStatus("联机码生成成功。", true);
+    });
+
+    document.getElementById("decodeBtn").addEventListener("click", () => {
+      const input = document.getElementById("codeIn").value.trim();
+      const decoded = decodeConnectionCode(input);
+
+      if (!decoded) {
+        document.getElementById("decodeOut").textContent = "";
+        setStatus("解码失败：联机码格式不正确，或内容不是该项目生成的格式。", false);
+        return;
+      }
+
+      document.getElementById("decodeOut").innerHTML = `
+        <div class="result-line"><span class="result-label">网络名称</span><span class="result-value">${decoded.networkName}</span></div>
+        <div class="result-line"><span class="result-label">密码</span><span class="result-value">${decoded.password}</span></div>
+      `;
+      setStatus("解码成功。", true);
+    });
+
+    document.getElementById("fillExampleBtn").addEventListener("click", () => {
+      const creds = generateRoomCredentials();
+      const code = encodeConnectionCode(creds.networkName, creds.password);
+      document.getElementById("codeIn").value = code;
+      setStatus("已填入示例联机码，可直接解码。", true);
+    });
+  </script>
+</body>
+</html>
