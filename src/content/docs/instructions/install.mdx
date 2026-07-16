@@ -7,18 +7,32 @@ import DownloadCards from '../../../components/DownloadCards.astro';
 
 <DownloadCards />
 
-## 版本说明
+## 安装说明
+### Windows 系统
 
 | 版本类型 | 配置存储位置 | 适用场景 |
 |---------|-------------|---------|
 | 安装包版 | 系统标准目录 | 长期固定使用 |
 | 普通版 | 系统标准目录 | 不想安装的用户 |
-| 便携版 | 程序安装目录 | U盘携带、多设备共享配置 |
-
-目前QtEasyTier仅支持Windows系统，后续将考虑支持Linux。
 
 :::tip
-QtEasyTier for Android 已经发布，[点击前往了解详情](/android/index.html)
+QtEasyTier 只支持 Windows 10 1809 及以上的版本，其余版本版本不保证兼容性
+:::
+
+### Linux 系统
+
+QtEasyTier 目前在 Arch Linux / Manjaro 发行版下可用，可以通过 AUR 进行安装
+```shell
+# 安装 AUR 工具（以 yay 为例子, Arch 下要添加 archlinuxcn 源）
+sudo pacman -Syu && sudo pacman yay
+
+# 安装 QtEasyTier
+yay -S qteasytier
+```
+
+---
+:::tip
+QtEasyTier for Android 预览版本已经发布，[点击前往了解详情](/android/index.html)
 :::
 
 ## 下一步

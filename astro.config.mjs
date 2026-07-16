@@ -54,7 +54,7 @@ export default defineConfig({
           items: [
             { slug: "instructions/install" },
             { slug: "instructions/simple-using" },
-            { slug: "instructions/oneclick" },
+            { slug: "instructions/quickconnect" },
             { slug: "instructions/web-dashboard" },
           ],
         },
