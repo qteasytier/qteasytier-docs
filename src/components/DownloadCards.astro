@@ -17,19 +17,24 @@ interface ReleaseInfo {
 // 卡片配置
 const cardConfig = {
   installer: {
-    title: "安装包版",
+    title: "Windows 安装包",
     badge: "推荐新手",
     gradient: "#0891b2, #0ea5e9",
   },
   normal: {
-    title: "普通版",
+    title: "Windows 免安装版",
     badge: "免安装",
     gradient: "#10b981, #34d399",
   },
-  portable: {
-    title: "便携版",
-    badge: "可携带",
+  linuxAmd64: {
+    title: "Linux amd64",
+    badge: "Debian 系",
     gradient: "#8b5cf6, #a78bfa",
+  },
+  linuxArm64: {
+    title: "Linux arm64",
+    badge: "Debian 系",
+    gradient: "#f97316, #fb923c",
   },
 };
 
@@ -39,7 +44,7 @@ let fetchError = false;
 
 try {
   const response = await fetch(
-    "https://gitee.com/api/v5/repos/viagrahuang/qt-easy-tier/releases/latest",
+    "https://gitee.com/api/v5/repos/qteasytier/qt-easy-tier/releases/latest",
     {
       headers: {
         Accept: "application/json",
@@ -57,11 +62,8 @@ try {
   console.error("Failed to fetch release:", e);
 }
 
-// 查找资源的函数
-function findAsset(assets: Asset[], keyword: string): Asset | undefined {
-  return assets.find((a) =>
-    a.name.toLowerCase().includes(keyword.toLowerCase()),
-  );
+function findAssetByName(assets: Asset[], matcher: (name: string) => boolean) {
+  return assets.find((a) => matcher(a.name.toLowerCase()));
 }
 
 // 格式化日期
@@ -75,12 +77,29 @@ function formatDate(dateStr: string): string {
 }
 
 // 解析资源
-const installerAsset = release
-  ? findAsset(release.assets, "installer")
+const windowsInstallerAsset = release
+  ? findAssetByName(
+      release.assets,
+      (name) => name.includes("windows") && name.endsWith(".exe"),
+    )
   : undefined;
-const normalAsset = release ? findAsset(release.assets, "normal") : undefined;
-const portableAsset = release
-  ? findAsset(release.assets, "portable")
+const windowsZipAsset = release
+  ? findAssetByName(
+      release.assets,
+      (name) => name.includes("windows") && name.endsWith(".zip"),
+    )
+  : undefined;
+const linuxAmd64Asset = release
+  ? findAssetByName(
+      release.assets,
+      (name) => name.includes("linux") && name.includes("amd64"),
+    )
+  : undefined;
+const linuxArm64Asset = release
+  ? findAssetByName(
+      release.assets,
+      (name) => name.includes("linux") && name.includes("arm64"),
+    )
   : undefined;
 ---
 
@@ -92,7 +111,7 @@ const portableAsset = release
         {release.name || `v${release.tag_name}`} · 发布于{" "}
         {formatDate(release.created_at)}
         <a
-          href="https://gitee.com/myqfeng/qt-easy-tier/releases"
+          href="https://gitee.com/qteasytier/qt-easy-tier/releases"
           target="_blank"
           class="release-link"
         >
@@ -102,72 +121,102 @@ const portableAsset = release
     )
   }
 
-  <div class="cards-grid">
-    {
-      installerAsset && release && (
-        <a
-          href={installerAsset.browser_download_url}
-          class="download-card"
-          data-type="installer"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div
-            class="card-top"
-            style={`background: linear-gradient(135deg, ${cardConfig.installer.gradient});`}
-          />
-          <div class="card-content">
-            <span class="card-badge">{cardConfig.installer.badge}</span>
-            <h3 class="card-title">{cardConfig.installer.title}</h3>
-            <span class="download-text">点击下载 {release.tag_name}</span>
-          </div>
-        </a>
-      )
-    }
+  <div class="download-group">
+    <h3 class="download-group-title">Windows</h3>
+    <div class="cards-grid">
+      {
+        windowsInstallerAsset && release && (
+          <a
+            href={windowsInstallerAsset.browser_download_url}
+            class="download-card"
+            data-type="installer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div
+              class="card-top"
+              style={`background: linear-gradient(135deg, ${cardConfig.installer.gradient});`}
+            />
+            <div class="card-content">
+              <span class="card-badge">{cardConfig.installer.badge}</span>
+              <h3 class="card-title">{cardConfig.installer.title}</h3>
+              <span class="download-text">点击下载 {release.tag_name}</span>
+            </div>
+          </a>
+        )
+      }
 
-    {
-      normalAsset && release && (
-        <a
-          href={normalAsset.browser_download_url}
-          class="download-card"
-          data-type="normal"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div
-            class="card-top"
-            style={`background: linear-gradient(135deg, ${cardConfig.normal.gradient});`}
-          />
-          <div class="card-content">
-            <span class="card-badge">{cardConfig.normal.badge}</span>
-            <h3 class="card-title">{cardConfig.normal.title}</h3>
-            <span class="download-text">点击下载 {release.tag_name}</span>
-          </div>
-        </a>
-      )
-    }
+      {
+        windowsZipAsset && release && (
+          <a
+            href={windowsZipAsset.browser_download_url}
+            class="download-card"
+            data-type="normal"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div
+              class="card-top"
+              style={`background: linear-gradient(135deg, ${cardConfig.normal.gradient});`}
+            />
+            <div class="card-content">
+              <span class="card-badge">{cardConfig.normal.badge}</span>
+              <h3 class="card-title">{cardConfig.normal.title}</h3>
+              <span class="download-text">点击下载 {release.tag_name}</span>
+            </div>
+          </a>
+        )
+      }
+    </div>
+  </div>
 
-    {
-      portableAsset && release && (
-        <a
-          href={portableAsset.browser_download_url}
-          class="download-card"
-          data-type="portable"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <div
-            class="card-top"
-            style={`background: linear-gradient(135deg, ${cardConfig.portable.gradient});`}
-          />
-          <div class="card-content">
-            <span class="card-badge">{cardConfig.portable.badge}</span>
-            <h3 class="card-title">{cardConfig.portable.title}</h3>
-            <span class="download-text">点击下载 {release.tag_name}</span>
-          </div>
-        </a>
-      )
-    }
+  <div class="download-group">
+    <h3 class="download-group-title">GNU/Linux</h3>
+    <div class="cards-grid">
+      {
+        linuxAmd64Asset && release && (
+          <a
+            href={linuxAmd64Asset.browser_download_url}
+            class="download-card"
+            data-type="linux-amd64"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div
+              class="card-top"
+              style={`background: linear-gradient(135deg, ${cardConfig.linuxAmd64.gradient});`}
+            />
+            <div class="card-content">
+              <span class="card-badge">{cardConfig.linuxAmd64.badge}</span>
+              <h3 class="card-title">{cardConfig.linuxAmd64.title}</h3>
+              <span class="download-text">点击下载 {release.tag_name}</span>
+            </div>
+          </a>
+        )
+      }
+
+      {
+        linuxArm64Asset && release && (
+          <a
+            href={linuxArm64Asset.browser_download_url}
+            class="download-card"
+            data-type="linux-arm64"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div
+              class="card-top"
+              style={`background: linear-gradient(135deg, ${cardConfig.linuxArm64.gradient});`}
+            />
+            <div class="card-content">
+              <span class="card-badge">{cardConfig.linuxArm64.badge}</span>
+              <h3 class="card-title">{cardConfig.linuxArm64.title}</h3>
+              <span class="download-text">点击下载 {release.tag_name}</span>
+            </div>
+          </a>
+        )
+      }
+    </div>
   </div>
 
   {
@@ -176,7 +225,7 @@ const portableAsset = release
         <p>
           ⚠️ 无法获取最新版本信息，请前往{" "}
           <a
-            href="https://gitee.com/myqfeng/qt-easy-tier/releases"
+            href="https://gitee.com/qteasytier/qt-easy-tier/releases"
             target="_blank"
           >
             Release 页面
@@ -235,7 +284,21 @@ const portableAsset = release
 
   /* 手机竖屏模式：导航栏隐藏时（md断点以下，约50em） */
   @media (max-width: 50em) {
-    .cards-grid {
+  .download-group + .download-group {
+    margin-top: 1.5rem;
+  }
+
+  .download-group-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--sl-color-text);
+    margin: 0 0 0.75rem 0;
+    padding-left: 0.25rem;
+    border-left: 4px solid #06b6d4;
+    padding-left: 0.75rem;
+  }
+
+  .cards-grid {
       flex-direction: column;
       align-items: center;
     }
@@ -307,9 +370,14 @@ const portableAsset = release
     color: #10b981;
   }
 
-  [data-type="portable"] .card-badge {
+  [data-type="linux-amd64"] .card-badge {
     background: rgba(139, 92, 246, 0.1);
     color: #8b5cf6;
+  }
+
+  [data-type="linux-arm64"] .card-badge {
+    background: rgba(249, 115, 22, 0.1);
+    color: #f97316;
   }
 
   .card-title {
