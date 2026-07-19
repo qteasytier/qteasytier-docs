@@ -113,6 +113,6 @@ QtEasyTier 是一款网络工具类软件，不以吸引或面向儿童为设计
 如果您对本隐私政策或 QtEasyTier 的数据处理方式有任何疑问或建议，请通过以下方式联系我们：
 
 - **邮箱：** [viagrahuang@outlook.com](mailto:viagrahuang@outlook.com)
-- **项目地址：** [https://gitee.com/ViagraHuang/QtEasyTier](https://gitee.com/ViagraHuang/QtEasyTier)
+- **项目地址：** [https://gitee.com/qteasytier/qt-easy-tier](https://gitee.com/qteasytier/qt-easy-tier)
 
 我们将在收到您的反馈后尽快回复。

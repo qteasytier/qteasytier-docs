@@ -83,7 +83,6 @@ export default defineConfig({
           translations: { en: "Other" },
           items: [
             { slug: "other/disclaimer" },
-            { slug: "other/license" },
             { slug: "other/privacy-policy" },
             { slug: "other/donate" },
             { slug: "other/acknowledgments" },

@@ -15,5 +15,5 @@ QtEasyTier 软件和文档的不断改进离不开社区的支持，以下是致
 如果你为 QtEasyTier 项目做出了贡献但未出现在此名单中，请联系作者。
 - 邮箱：[viagrahuang@outlook.com](mailto:viagrahuang@outlook.com)
 - Bilibili: [小黄人爱抄家](https://space.bilibili.com/558600071)
-- 项目仓库：[QtEasyTier](https://gitee.com/myqfeng/qt-easy-tier)
+- 项目仓库：[QtEasyTier](https://gitee.com/qteasytier/qt-easy-tier)
 :::
