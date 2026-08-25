@@ -1,10 +1,11 @@
 # .cnb.yml
 "**":
   push:
-    - imports:
+    - name: sync to gitee
+      imports:
         - https://cnb.cool/myqfeng/keys/-/blob/main/gitee.yml
-    - stages:
-        - name: sync to github
+      stages:
+        - name: sync to gitee
           image: tencentcom/git-sync
           settings:
             target_url: https://gitee.com/qteasytier/qteasytier-docs.git
