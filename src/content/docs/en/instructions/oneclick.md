@@ -3,7 +3,7 @@ title: One-Click Multiplayer
 ---
 
 :::tip
-Since version 1.3.1, the room code format has been changed to enhance security. Please update to the latest version as soon as possible.
+The One-Click Multiplayer feature of QtEasyTier3 is still under development and is not yet available.
 :::
 
 One-Click Multiplayer is a featured function introduced in QtEasyTier 1.1.0, designed to help users (especially multiplayer gamers) quickly start multiplayer sessions without complex networking knowledge or operations.

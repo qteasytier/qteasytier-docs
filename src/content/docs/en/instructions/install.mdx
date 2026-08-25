@@ -5,22 +5,44 @@ import DownloadCards from '../../../../components/DownloadCards.astro';
 
 ## Download QtEasyTier
 
+**Note: Please read the installation instructions below carefully before downloading.**
+
 <DownloadCards />
 
-## Version Types
+## Installation Instructions
+### Windows
+- System Support: Windows 10/11 (Windows 10 requires build 1809 or later; compatibility is not guaranteed for older versions)
+- Daemon Management: QtEasyTier3 uses a **frontend/backend separated** architecture. Administrator privileges are required to register the backend as a **system service**. For the installer version, the system service is automatically registered/unregistered during installation/uninstallation; for the portable version, when the program detects that the Daemon is not running at startup, it will guide you through registration. **Before removing the program, you need to run the following commands with administrator privileges in the program directory to stop and unregister the system service:**
+```
+.\DaemonInstaller.exe stop
+.\DaemonInstaller.exe uninstall
+```
 
-| Version Type | Config Storage | Use Case |
-|-------------|----------------|----------|
-| Installer | System standard directory | Long-term fixed usage |
-| Portable (Standard) | System standard directory | Users who prefer not to install |
-| Portable | Program directory | USB drive, multi-device config sharing |
+### Linux
+- Environment Requirements: Qt Framework version must be 6.8 or higher, using systemd as the system service manager
+- Package System Support: Debian 13 / Ubuntu 26.04 and above
 
-Currently, QtEasyTier only supports Windows. Linux support is planned for the future.
+::::tip
+Since QtEasyTier requires a relatively high Qt version, the provided packages cannot be installed directly on lower-version environments such as Ubuntu 24.04 or Debian 12.
+However, for users on lower versions or non-Debian distributions, you can install an appropriate Qt runtime yourself and then compile QtEasyTier from source.
+::::
 
-:::tip
-For overseas users, you can download the source code from the [GitHub mirror repository](https://github.com/myqfeng/qt-easy-tier).
-:::
+#### For Arch users
+QtEasyTier is available on Arch Linux / Manjaro and can be installed via the AUR.
+```shell
+# Install an AUR helper (using yay as an example; add the archlinuxcn repo on Arch)
+sudo pacman -Syu && sudo pacman yay
+
+# Install QtEasyTier (choose one)
+yay -S qteasytier-bin  # Directly download the executable
+yay -S qteasytier      # Build from source
+```
+
+---
+::::tip
+The QtEasyTier for Android preview version has been released. [Click here to learn more](/android/index.html)
+::::
 
 ## Next Steps
 
-Go to [Quick Start](../simple-using) to learn how to use QtEasyTier.
+Go to the [Quick Start](../simple-using) page to learn how to use QtEasyTier.

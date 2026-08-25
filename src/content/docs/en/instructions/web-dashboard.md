@@ -1,53 +1,68 @@
 ---
-title: Using the Web Dashboard
+title: Connecting to the EasyTier Web Console
 ---
 
-Starting from QtEasyTier 1.2.0, users can deploy and use the official EasyTier Web Dashboard to manage nodes. Here are the detailed steps.
+> QtEasyTier introduced EasyTier Web Console management in version 1.2.0. However, we found that the use cases for this feature were narrow, so it was removed in later versions. Nevertheless, we have noticed that some users have deployed EasyTier Web Console themselves and want a program to connect to it conveniently. Therefore, the following content mainly introduces how to use our project to connect to the EasyTier Web Console.
 
-:::tip
-The Web Dashboard uses the following default ports (you can change them on the Settings page):
-- 55667: API port — used for web launch and connecting to the Web Dashboard backend.
-- 55668: Config delivery port — used for connecting easytier-core to the Web Dashboard.
-Please ensure both ports are free!
-:::
+## EasyTier Web Introduction
+> For more information about using the Web Console, please refer to the [EasyTier official documentation](https://easytier.cn/guide/network/web-console.html).
 
-### Starting the Web Dashboard
-#### Settings Page Options Explained
-1. Config Delivery Port: The port that easytier-core needs to connect to for configuration delivery (the port specified in the network config). If other devices' easytier-core instances need to use this machine's Web Dashboard, they must connect to this port.
-2. Config Delivery Protocol: The protocol used by the config delivery port. Defaults to UDP; TCP, UDP, and WebSocket are available.
-3. Console Frontend Port: The port used by the Web Dashboard frontend, default 55667. Connect to this port in your browser to access the console.
-4. Console API Address: The default API Host address shown on the login page. You can use the local address or log in to an external console. The protocol is http or https. (This option is subject to browser caching and may not take effect immediately; you can manually change the API Host address on the login page.)
+The EasyTier Web Console is a web service in the EasyTier project used to remotely deliver network configurations. Unlike QtEasyTier's main program, which edits configs and runs networks locally, after connecting this machine to a Web Console, the Web Console can deliver networking configurations to remotely manage this machine's EasyTier network.
 
-![Web Dashboard Settings](/images/instructions/web-dashboard/dashboard-settings.png)
+The EasyTier Web Console uses a frontend/backend separated architecture and is designed with 3 services in total:
 
-#### Launch the Web Dashboard
+  - Web Frontend (default port 11211)
+  - Web API Backend (default port 11211)
+  - Config Delivery Service (default port 22020, default UDP protocol)
 
-Find the "Start Web Dashboard" button on the home page and click it to start the Web Dashboard.<br>
-The program will then automatically open the web management interface in your browser.<br>
-You can also manually navigate to `http://127.0.0.1:55667`.
+Among these, the Web frontend and Web API backend are bound to the same port by default, while the config delivery service is part of the Web API backend. Connecting a local device to a Web Console means connecting and communicating with the **config delivery service**.
 
-![Start Button](/images/instructions/web-dashboard/start-button.png)
+::::tip
+EasyTier has officially launched the commercially operated **EasyTier Pro** cross-network service, whose local device access uses EasyTier Web Console technology. You can learn more at the following address:
 
-Upon opening the web management interface, you will be prompted to log in. Enter the corresponding username and password to log in.
+**EasyTier Pro Official Website: [https://easytier.net](https://easytier.net)**
+::::
 
-![Login Page](/images/instructions/web-dashboard/login-page.png)![Login Success](/images/instructions/web-dashboard/login-success.png)
+## EasyTier Connector Tool
 
+To make it more convenient to use the console, we developed a minimal tool for connecting to the EasyTier Web Console called **EasyTier Connector**. You can find it in the [project repository](https://gitee.com/qteasytier/easytier-connector).
 
-### Configuring a Network to Connect to the Web Dashboard
+![EasyTier Connector](/images/instructions/web-dashboard/et-connector.png)
 
-:::caution[Important Notice]
-On a single device, only one network configuration can connect to the same Web Dashboard — otherwise unexpected issues may occur.
-:::
+### Installation
+Currently, EasyTier Connector is still in early development and does not yet have packaged installers. For Arch Linux users, you can install and try it via the AUR. For other Linux distributions, you can compile and install it manually. Windows/macOS platforms are not supported yet.
 
-#### Usage
-- In QtEasyTier, create a new network configuration and enable "Enable Web Console Management" on the Other Settings page.
-- If you check "Connect to local address," it will connect to the local console's `admin` user, whose default password is `admin`.
-- To connect to other users or external addresses, fill in the "Connection Address & Username" field using the example format.
+- AUR installation command is as follows:
+```bash
+sudo pacman -S yay         # Install the yay client (requires the archlinuxcn repo)
+yay -S easytier-connector  # Install the EasyTier Connector tool
+```
 
-![Network Config for Web Dashboard](/images/instructions/web-dashboard/network-config-web.png)
+### Usage
 
-:::tip
-When using Web Dashboard management, the network configuration's settings page and running status are not applicable. Please perform configuration and monitoring within the Web Dashboard.
-:::
+::::caution[Note]
+The EasyTier Web Console version should be equal to or higher than the EasyTier backend version used by the EasyTier Connector tool (currently 2.6.4), otherwise the connection may fail.
+::::
 
-For more information on using the Web Dashboard, please refer to the [EasyTier Official Documentation](https://easytier.cn/guide/network/web-console.html).
+The EasyTier Connector tool adopts a minimal design with no complex UI — it relies on the system tray interface to set the address and connect to the console.
+
+1. Double-click the icon to open EasyTier Connector; the program icon will appear in the system tray (note: not the EasyTier main program icon).
+2. Right-click the icon and select **Set Connection Address & Key** in the popup menu, then enter the relevant information.
+    - For the open-source EasyTier Web Console, you need to enter the config delivery service address, port, and username. Example format:
+    ```url
+    udp://example.qtet.cn:22020/username
+    ```
+    - For the EasyTier Pro cross-network service, you need to enter the config delivery service address/key and enable secure mode. Example format:
+    ```url
+    tcp://et-web.console.easytier.net:22020/etk_xxxxxx
+    ```
+    ![set-info](/images/instructions/web-dashboard/set-info.png)
+
+::::tip
+You can create and view your key in the [EasyTier Pro console](https://console.easytier.net/).
+1. Log in to the EasyTier Pro console.
+2. Click **Devices** -> **Device Access Methods** -> **Open-Source Access** in order.
+3. In the popup window, you can see your key (for example: etk_12534567890).
+
+![et-pro](/images/instructions/web-dashboard/et-pro.png)
+::::

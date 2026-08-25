@@ -113,6 +113,6 @@ For significant changes, we may notify you through in-software notifications or 
 If you have any questions or suggestions regarding this privacy policy or QtEasyTier's data processing practices, please contact us through the following methods:
 
 - **Email:** [viagrahuang@outlook.com](mailto:viagrahuang@outlook.com)
-- **Project Address:** [https://gitee.com/ViagraHuang/QtEasyTier](https://gitee.com/ViagraHuang/QtEasyTier)
+- **Project Address:** [https://gitee.com/qteasytier/qt-easy-tier](https://gitee.com/qteasytier/qt-easy-tier)
 
 We will respond to your feedback as soon as possible.
