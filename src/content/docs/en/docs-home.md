@@ -13,6 +13,6 @@ QtEasyTier is committed to delivering a simpler, more convenient, and more effic
 - Public Server List: A curated list of community public servers for one-click addition.
 - One-Click Multiplayer: No complex configuration needed — auto-generate room codes so even beginners can play together easily.
 
-[![ViagraHuang/QtEasyTier](https://gitee.com/myqfeng/qt-easy-tier/widgets/widget_card.svg?colors=393222,66ccff,e5f2ff,66ccff,393222,00aaff)](https://gitee.com/myqfeng/qt-easy-tier)
+[![Myqfeng/QtEasyTier](https://gitee.com/qteasytier/qt-easy-tier/widgets/widget_card.svg?colors=393222,66ccff,e5f2ff,66ccff,393222,00aaff)](https://gitee.com/qteasytier/qt-easy-tier)
 
 For more details, please read through this documentation.

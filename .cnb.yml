@@ -1,0 +1,16 @@
+# .cnb.yml
+"**":
+  push:
+    - name: sync to gitee
+      imports:
+        - https://cnb.cool/myqfeng/keys/-/blob/main/gitee.yml
+      stages:
+        - name: sync to gitee
+          image: tencentcom/git-sync
+          settings:
+            target_url: https://gitee.com/qteasytier/qteasytier-docs.git
+            auth_type: https
+            username: ${GIT_USERNAME}
+            password: ${GIT_ACCESS_TOKEN}
+            push_tags: true
+            force: true

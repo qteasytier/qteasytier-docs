@@ -2,9 +2,11 @@
 dist/
 # generated types
 .astro/
+.Trash*/
 
 # dependencies
 node_modules/
+.pnpm*/
 
 # logs
 npm-debug.log*

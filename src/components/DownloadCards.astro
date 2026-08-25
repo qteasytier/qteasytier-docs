@@ -39,15 +39,18 @@ const cardConfig = {
 };
 
 // 获取最新版本信息
+// 主仓库已迁移到 CNB，使用 CNB 官方 OpenAPI 获取最新发布
+// 参考 https://cnb.cool/myqfeng/qteasytier/qt-easy-tier/-/blob/master/src/core/util/UpdateCheckService.cpp
 let release: ReleaseInfo | null = null;
 let fetchError = false;
 
 try {
   const response = await fetch(
-    "https://gitee.com/api/v5/repos/qteasytier/qt-easy-tier/releases/latest",
+    "https://api.cnb.cool/myqfeng/qteasytier/qt-easy-tier/-/releases/latest",
     {
       headers: {
-        Accept: "application/json",
+        Accept: "application/vnd.cnb.api+json",
+        Authorization: "Bearer 3VPr3215CKeEeELNJyLSXjjPKRN",
       },
     },
   );
@@ -111,7 +114,7 @@ const linuxArm64Asset = release
         {release.name || `v${release.tag_name}`} · 发布于{" "}
         {formatDate(release.created_at)}
         <a
-          href="https://gitee.com/qteasytier/qt-easy-tier/releases"
+          href="https://cnb.cool/myqfeng/qteasytier/qt-easy-tier/-/releases"
           target="_blank"
           class="release-link"
         >
@@ -225,7 +228,7 @@ const linuxArm64Asset = release
         <p>
           ⚠️ 无法获取最新版本信息，请前往{" "}
           <a
-            href="https://gitee.com/qteasytier/qt-easy-tier/releases"
+            href="https://cnb.cool/myqfeng/qteasytier/qt-easy-tier/-/releases"
             target="_blank"
           >
             Release 页面
