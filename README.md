@@ -1,5 +1,7 @@
 # QtEasyTier 官网源码库 | Official Website Source
 
+**重要提醒：提交 PR 请前往 (https://cnb.cool/myqfeng/qteasytier/qteasytier-docs)[https://cnb.cool/myqfeng/qteasytier/qteasytier-docs] Gitee 不再支持文档的 PR 提交**
+
 QtEasyTier项目地址 / Project Repository：[https://gitee.com/myqfeng/qt-easy-tier](https://gitee.com/myqfeng/qt-easy-tier)
 
 网站支持**简体中文**（默认）和 **English** 双语切换。
