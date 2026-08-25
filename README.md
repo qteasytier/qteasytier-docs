@@ -1,8 +1,14 @@
 # QtEasyTier 官网源码库 | Official Website Source
 
-**重要提醒：提交 PR 请前往 (https://cnb.cool/myqfeng/qteasytier/qteasytier-docs)[https://cnb.cool/myqfeng/qteasytier/qteasytier-docs] Gitee 不再支持文档的 PR 提交**
+**QtEasyTier项目地址 / Project Repository：**
 
-QtEasyTier项目地址 / Project Repository：[https://gitee.com/myqfeng/qt-easy-tier](https://gitee.com/myqfeng/qt-easy-tier)
+QtEasyTier 项目在以下三个平台同步开源，您可以在自己熟悉的平台 fork 本项目
+
+|   平台   | 开源地址                                                                                             |
+|:--------:|:-----------------------------------------------------------------------------------------------------|
+| 腾讯 CNB | [https://cnb.cool/myqfeng/qteasytier/qt-easy-tier](https://cnb.cool/myqfeng/qteasytier/qt-easy-tier) |
+|  Gitee   | [https://gitee.com/qteasytier/qt-easy-tier](https://gitee.com/qteasytier/qt-easy-tier)               |
+|  GitHub  | [https://github.com/qteasytier/qt-easy-tier](https://github.com/qteasytier/qt-easy-tier)             |
 
 网站支持**简体中文**（默认）和 **English** 双语切换。
 
@@ -14,13 +20,9 @@ The website supports both **Simplified Chinese** (default) and **English**.
 
 如果您想为文档做贡献，欢迎提交Pull Request，作者将感激不尽。
 
-- 本仓库支持轻量级PR，您可以直接在Gitee上修改并提交PR。
-- 如果有较大改动，建议fork项目后在本地进行修改，最后提交Pull Request。
+**重要提醒：提交 PR 请前往 [https://cnb.cool/myqfeng/qteasytier/qteasytier-docs](https://cnb.cool/myqfeng/qteasytier/qteasytier-docs) Gitee 不再支持文档的 PR 提交**
 
 If you'd like to contribute to the documentation, pull requests are welcome and greatly appreciated.
-
-- Lightweight PRs are supported — you can edit directly on Gitee and submit.
-- For larger changes, it is recommended to fork the project, make changes locally, and submit a PR.
 
 ### 文档目录 / Directory Structure
 
