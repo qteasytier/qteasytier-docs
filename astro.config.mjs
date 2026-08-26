@@ -55,6 +55,7 @@ export default defineConfig({
             { slug: "instructions/install" },
             { slug: "instructions/simple-using" },
             { slug: "instructions/quickconnect" },
+            { slug: "instructions/secure-mode" },
             { slug: "instructions/web-dashboard" },
           ],
         },

@@ -13,10 +13,18 @@ import DownloadCards from '../../../components/DownloadCards.astro';
 ### Windows 系统
 - 系统支持：Windows 10/11 (Windows 10要求1809以上版本，低于此版本不保证兼容性)
 - Daemon 管理：QtEasyTier3 采用**前后端分离**的架构设计，需要使用管理员权限将后端注册为**系统服务**运行，对于安装包版本，安装/卸载时会自动注册/注销系统服务；对于免安装版，程序启动时若检测到 Daemon 未运行会引导您进行注册，**在删除程序前，您需要使用管理员权限在程序目录下执行以下命令来停止与注销系统服务**
-```
+```sh
 .\qtet-daemon.exe --stop
 .\qtet-daemon.exe --uninstall
 ```
+
+:::tip
+对于 QtEasyTier v3.0.x 版本的用户，此时的 Daemon 后端还未适配 Windows 的系统服务接口，我们使用了 WinSW 作为注册工具进行过渡，建议旧版本用户手动卸载后再进行全新安装，3.0.x 旧版本的后端手动卸载命令如下。
+```sh
+.\DaemonInstaller.exe stop
+.\DaemonInstaller.exe uninstall
+::;
+
 
 ### Linux 系统
 - 环境要求：Qt Framework 版本要大于等于 6.8，使用 systemd 作为系统服务管理器
