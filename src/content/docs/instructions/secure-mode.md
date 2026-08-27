@@ -40,7 +40,7 @@ local_public_key = "<base64-public-key>"
 
 在正式节点启用安全模式可以增强节点间的安全性（端到端加密、Noise 协议），操作方法很简单，直接在需要开启安全模式实例的高级设置页面打开“启用安全模式”的开关即可。
 
-![enable-secure-mode](/images/secure-mode/secure-mode.png)
+![enable-secure-mode](/images/instructions/secure-mode/secure-mode.png)
 
 > **后续操作皆需要打开安全模式开关**
 
@@ -50,7 +50,7 @@ local_public_key = "<base64-public-key>"
 
 安全模式强制所有节点必须要有自己的密钥对，当上文图中的节点私钥 Base64 输入框为空时，每次运行都会自动生成一个新的密钥对。若使用 QtEasyTier 的实例作为初始节点，则需要输入固定的私钥并**妥善保存**，输入的私钥必须是使用 **X25519 算法**生成的私钥的 Base64 编码，最方便的方法是直接点击下图页面中的随机生成。
 
-![gen-key](/images/secure-mode/gen-key.png)
+![gen-key](/images/instructions/secure-mode/gen-key.png)
 
 :::caution
 **私钥属于敏感权限，请妥善保存，不要泄露给他人**
@@ -58,13 +58,13 @@ local_public_key = "<base64-public-key>"
 
 生成后，点击显示公钥即可查看和复制节点的公钥。该公钥可以发布以便其他节点验证身份。
 
-![public-key](/images/secure-mode/public-key.png)
+![public-key](/images/instructions/secure-mode/public-key.png)
 
 ### 客户端侧：设置节点公钥
 
 在添加初始节点页面或者节点收藏页面的添加节点页面都有一个如下图所示的节点公钥输入框，若您所连接的初始节点开启了安全模式并且知道其公钥，可以在此处输入公钥以验证初始节点的身份。
 
-![add-node-public-key](/images/secure-mode/server.png)
+![add-node-public-key](/images/instructions/secure-mode/server.png)
 
 ## 通过凭据加入组网
 
@@ -76,21 +76,21 @@ local_public_key = "<base64-public-key>"
 
 正式节点默认不设置凭据保存地址，临时凭据只存在于内存中不落库，重启后就会丢失。因此建议用于凭据管理的正式节点设置一个凭据保存地址，以便重启后凭据可以继续使用。设置方法：网格高级设置的安全模式设置页面输入或选择一个 JSON 文件地址。
 
-![credential-file](/images/secure-mode/credential-file.png)
+![credential-file](/images/instructions/secure-mode/credential-file.png)
 
 #### 2. 管理凭据
 
 管理凭据前需要启动节点实例，通过 EasyTier 后端的接口提供凭据管理能力。以安全模式启动节点时，实例运行状态页面右下角会有一个可点击的**管理临时节点密钥**按钮，点击后进入管理页面
 
-![manage](/images/secure-mode/manage.png)
+![manage](/images/instructions/secure-mode/manage.png)
 
 在管理页面中，可以看到当前节点所管理的所有凭据，以及每个凭据的详细信息。可以点击编辑按钮修改凭据的有效期、是否可中转数据、ACL 分组等信息，也可以点击**新增临时节点密钥**来创建临时凭据。
 
-![add-credential](/images/secure-mode/add-credential.png)
+![add-credential](/images/instructions/secure-mode/add-credentical.png)
 
 创建凭据后，会自动生成一个临时节点密钥对，并显示私钥，您需要将该私钥复制并通过可信渠道妥善分发。
 
-![private-key](/images/secure-mode/private-key.png)
+![private-key](/images/instructions/secure-mode/private-key.png)
 
 :::caution
 **私钥属于敏感权限，请妥善保存，不要泄露给他人**
