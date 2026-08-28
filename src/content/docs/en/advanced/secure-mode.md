@@ -40,7 +40,7 @@ Through the above key pair design, the **shared node identity verification** and
 
 Enabling Secure Mode on formal nodes can enhance security between nodes (end-to-end encryption, Noise protocol). The operation is very simple: directly toggle on "Enable Secure Mode" on the advanced settings page of the instance where you want to enable Secure Mode.
 
-![enable-secure-mode](/images/instructions/secure-mode/secure-mode.png)
+![enable-secure-mode](/images/advanced/secure-mode/secure-mode.png)
 
 > **All subsequent operations require the Secure Mode toggle to be enabled**
 
@@ -50,7 +50,7 @@ Enabling Secure Mode on formal nodes can enhance security between nodes (end-to-
 
 Secure Mode forces all nodes to have their own key pair. When the node private key Base64 input box in the above figure is empty, a new key pair will be automatically generated on every run. If you use a QtEasyTier instance as the initial node, you need to enter a fixed private key and **store it properly**. The private key entered must be the Base64 encoding of a private key generated using the **X25519 algorithm**. The most convenient way is to directly click "Random Generate" on the page shown in the following figure.
 
-![gen-key](/images/instructions/secure-mode/gen-key.png)
+![gen-key](/images/advanced/secure-mode/gen-key.png)
 
 ::::caution
 **The private key is sensitive permission information. Please store it properly and do not leak it to others.**
@@ -58,13 +58,13 @@ Secure Mode forces all nodes to have their own key pair. When the node private k
 
 After generation, click "Show Public Key" to view and copy the node's public key. This public key can be published so that other nodes can verify your identity.
 
-![public-key](/images/instructions/secure-mode/public-key.png)
+![public-key](/images/advanced/secure-mode/public-key.png)
 
 ### On the Client Side: Setting the Node Public Key
 
 On the add-initial-node page or the add-node page in the node favorites page, there is a node public key input box as shown in the following figure. If the initial node you are connecting to has Secure Mode enabled and you know its public key, you can enter the public key here to verify the initial node's identity.
 
-![add-node-public-key](/images/instructions/secure-mode/server.png)
+![add-node-public-key](/images/advanced/secure-mode/server.png)
 
 ## Joining the Network with Credentials
 
@@ -76,21 +76,21 @@ This is one of the most practical features of Secure Mode. **Formal nodes** can 
 
 Formal nodes do not set a credential storage address by default; temporary credentials only exist in memory and are not persisted, so they will be lost after a restart. Therefore, it is recommended that the formal node used for credential management set a credential storage address so that credentials can continue to be used after a restart. How to set it: enter or select a JSON file address on the secure mode settings page in the mesh advanced settings.
 
-![credential-file](/images/instructions/secure-mode/credential-file.png)
+![credential-file](/images/advanced/secure-mode/credential-file.png)
 
 #### 2. Managing Credentials
 
 You need to start the node instance before managing credentials, since credential management capability is provided through the EasyTier backend interface. When a node starts in Secure Mode, there will be a clickable **Manage Temporary Node Keys** button in the bottom-right corner of the instance running status page. Click it to enter the management page.
 
-![manage](/images/instructions/secure-mode/manage.png)
+![manage](/images/advanced/secure-mode/manage.png)
 
 On the management page, you can see all credentials managed by the current node, as well as the detailed information of each credential. You can click the edit button to modify the credential's validity period, whether data can be relayed, ACL groups, and other information. You can also click **Add Temporary Node Key** to create a temporary credential.
 
-![add-credential](/images/instructions/secure-mode/add-credentical.png)
+![add-credential](/images/advanced/secure-mode/add-credentical.png)
 
 After creating a credential, a temporary node key pair will be automatically generated, and the private key will be displayed. You need to copy this private key and distribute it properly through trusted channels.
 
-![private-key](/images/instructions/secure-mode/private-key.png)
+![private-key](/images/advanced/secure-mode/private-key.png)
 
 ::::caution
 **The private key is sensitive permission information. Please store it properly and do not leak it to others.**

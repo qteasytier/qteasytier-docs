@@ -8,11 +8,11 @@ title: Subnet Proxy (Point-to-Network)
 
 Assume the network topology is as follows: node B wants to share the subnet 192.168.1.0/24 it can access with other nodes.
 
-![子网代理拓扑](/images/instructions/subnet-proxy/example.png)
+![子网代理拓扑](/images/advanced/subnet-proxy/example.png)
 
 Node B only needs to click the "Add Proxy Subnet" button on the Network Configuration -> Advanced Settings -> Network Services page to configure it.
 
-![Add Proxy Subnet](/images/instructions/subnet-proxy/add-subnet.png)
+![Add Proxy Subnet](/images/advanced/subnet-proxy/add-subnet.png)
 
 As shown in the figure above, you need to enter the CIDR address of the subnet to be proxied. For example, to proxy the subnet from 192.168.1.1 to 192.168.1.254 under the device, just enter 192.168.1.0/24.
 
@@ -22,7 +22,7 @@ You can also choose the transport protocols (tcp, udp, icmp) allowed for proxyin
 
 The added proxy subnets will be displayed on the settings page, and you can add multiple subnets to proxy.
 
-![Proxy Subnet](/images/instructions/subnet-proxy/subnet.png)
+![Proxy Subnet](/images/advanced/subnet-proxy/subnet.png)
 
 After the instance starts, the subnet proxy information will be automatically synchronized to every node in the virtual network, and each node will automatically configure the corresponding routes.
 
@@ -49,7 +49,7 @@ This simplifies networking in most cases, but in some scenarios, users may not w
 
 With `Custom Routes` enabled, only the subnets configured in this parameter will enter the virtual network. If the list after this parameter is empty, QtEasyTier will not process any traffic for non-virtual-network subnets. For example, if you only want to proxy the traffic of two devices, 192.168.1.1 and 192.168.1.88, to the virtual network, you can add the following parameter.
 
-![Custom Routes](/images/instructions/subnet-proxy/manual-routes.png)
+![Custom Routes](/images/advanced/subnet-proxy/manual-routes.png)
 
 After adding custom routes, the node will only forward traffic of your custom subnets to the virtual network, and will no longer automatically propagate subnet routes of other nodes.
 

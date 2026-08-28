@@ -55,9 +55,15 @@ export default defineConfig({
             { slug: "instructions/install" },
             { slug: "instructions/simple-using" },
             { slug: "instructions/quickconnect" },
-            { slug: "instructions/secure-mode" },
-            { slug: "instructions/subnet-proxy" },
             { slug: "instructions/web-dashboard" },
+          ],
+        },
+        {
+          label: "进阶使用",
+          translations: { en: "Advanced" },
+          items: [
+            { slug: "advanced/secure-mode" },
+            { slug: "advanced/subnet-proxy" },
           ],
         },
         {

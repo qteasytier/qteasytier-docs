@@ -8,11 +8,11 @@ title: 子网代理（点对网）
 
 假设网络拓扑如下，节点 B 想将其可访问的子网 192.168.1.0/24 共享给其他节点。
 
-![子网代理拓扑](/images/instructions/subnet-proxy/example.png)
+![子网代理拓扑](/images/advanced/subnet-proxy/example.png)
 
 则 B 节点只需要在 网络配置->高级设置->网络服务页面点击“添加代理子网”按钮即可进行相关设置。
 
-![添加代理子网](/images/instructions/subnet-proxy/add-subnet.png)
+![添加代理子网](/images/advanced/subnet-proxy/add-subnet.png)
 
 如上图所示，你需要输入需要代理子网的 CIDR 地址，例如，想要代理设备下 192.168.1.1 到 192.168.1.254 的子网，就输入 192.168.1.0/24 即可。
 
@@ -22,7 +22,7 @@ title: 子网代理（点对网）
 
 添加后的代理子网将会在设置页面中显示，你也可以添加多个要代理的子网。
 
-![代理子网](/images/instructions/subnet-proxy/subnet.png)
+![代理子网](/images/advanced/subnet-proxy/subnet.png)
 
 启动实例后，子网代理信息会自动同步到虚拟网络的每个节点，各个节点会自动配置相应的路由。
 
@@ -50,7 +50,7 @@ title: 子网代理（点对网）
 
 使用 `自定义路由` 后，只有该参数配置的网段才会进入虚拟网，如果该参数后的列表为空，则 QtEasyTier 不会处理任何非虚拟网网段的流量。例如：我只想将 虚拟网中的 192.168.1.1 和192.168.1.88 两台设备的流量进行子网代理，可以添加如下参数。
 
-![自定义路由](/images/instructions/subnet-proxy/manual-routes.png)
+![自定义路由](/images/advanced/subnet-proxy/manual-routes.png)
 
 添加自定义路由后，则该节点上仅会将你自定义的网段的流量交由虚拟网处理，不会再自动传播其他节点的子网路由。
 
