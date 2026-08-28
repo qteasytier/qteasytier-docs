@@ -71,8 +71,8 @@ export default defineConfig({
           translations: { en: "Server Guide" },
           items: [
             { slug: "servers/server-instruction" },
-            { slug: "servers/deploy-personal" },
-            { slug: "servers/deploy-public" },
+            { slug: "servers/deploy1" },
+            { slug: "servers/deploy2" },
             { slug: "servers/nat-traversal" },
             {
               label: "Uptime监测列表",
