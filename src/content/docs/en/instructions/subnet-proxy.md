@@ -12,11 +12,11 @@ Assume the network topology is as follows: node B wants to share the subnet 192.
 flowchart LR
 
 subgraph Node A IP 22.1.1.1
-nodeA[EasyTier</br>10.144.144.1]
+nodeA[EasyTier<br/>10.144.144.1]
 end
 
 subgraph Node B
-nodeB[EasyTier</br>10.144.144.2]
+nodeB[EasyTier<br/>10.144.144.2]
 end
 
 id1[[192.168.1.0/24]]

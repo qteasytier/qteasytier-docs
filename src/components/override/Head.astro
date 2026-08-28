@@ -222,3 +222,133 @@ import { ViewTransitions } from 'astro:transitions';
     document.addEventListener('astro:after-swap', init);
   })();
 </script>
+
+<script>
+  // ===== Mermaid 流程图客户端渲染 =====
+  // 查找 Starlight/expressive-code 渲染的 mermaid 代码块（<pre data-language="mermaid">），
+  // 替换为 <div class="mermaid"> 并调用 mermaid 渲染。
+  // 兼容 View Transitions（astro:after-swap 后重新渲染）与明暗主题切换（监听 data-theme）。
+  (async () => {
+    /** @type {Map<HTMLElement, string>} 渲染容器 -> 图源代码 */
+    const rendered = new Map();
+    let renderId = 0;
+
+    function isDark() {
+      return document.documentElement.dataset.theme === 'dark';
+    }
+
+    // 从 expressive-code 的行结构中还原代码文本
+    function extractCode(pre) {
+      const codeEl = pre.querySelector('code') || pre;
+      const lineEls = codeEl.querySelectorAll('.ec-line');
+      if (lineEls.length) {
+        return Array.from(lineEls)
+          .map((line) => {
+            const content = line.querySelector('.code');
+            return (content ? content.textContent : line.textContent) || '';
+          })
+          .join('\n')
+          .trim();
+      }
+      return (codeEl.innerText || codeEl.textContent || '').trim();
+    }
+
+    function findBlocks() {
+      return Array.from(document.querySelectorAll('pre[data-language="mermaid"]'));
+    }
+
+    let mermaidApiPromise = null;
+    function getMermaid() {
+      if (!mermaidApiPromise) {
+        mermaidApiPromise = import('mermaid');
+      }
+      return mermaidApiPromise;
+    }
+
+    async function configure(mermaid) {
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'loose',
+        theme: isDark() ? 'dark' : 'default',
+      });
+    }
+
+    // 渲染单个容器，失败时降级为原始代码块
+    async function renderNode(container, code) {
+      const mermaid = await getMermaid();
+      renderId += 1;
+      const { svg } = await mermaid.render('mermaid-' + renderId, code);
+      container.innerHTML = svg;
+    }
+
+    async function renderAll() {
+      const mermaid = await getMermaid();
+      await configure(mermaid);
+
+      // 收集新出现的代码块并替换为渲染容器
+      for (const pre of findBlocks()) {
+        if (pre.dataset.mermaidProcessed) continue;
+        pre.dataset.mermaidProcessed = 'true';
+        const code = extractCode(pre);
+        const container = document.createElement('div');
+        container.className = 'mermaid';
+        container.textContent = code;
+        const wrapper = pre.closest('.expressive-code') || pre.closest('figure') || pre;
+        wrapper.replaceWith(container);
+        rendered.set(container, code);
+      }
+
+      // 渲染（含主题切换后的重渲染）
+      for (const [container, code] of Array.from(rendered)) {
+        if (!container.isConnected) {
+          rendered.delete(container);
+          continue;
+        }
+        if (!container.querySelector('svg')) {
+          try {
+            await renderNode(container, code);
+          } catch (err) {
+            console.error('[mermaid] 渲染失败，降级显示源代码:', err);
+            const pre = document.createElement('pre');
+            const codeEl = document.createElement('code');
+            codeEl.className = 'language-mermaid';
+            codeEl.textContent = code;
+            pre.appendChild(codeEl);
+            container.replaceWith(pre);
+            rendered.delete(container);
+          }
+        }
+      }
+    }
+
+    // 主题切换时清空已渲染图表并重渲染
+    let lastTheme = isDark() ? 'dark' : 'light';
+    const themeObserver = new MutationObserver(() => {
+      const current = isDark() ? 'dark' : 'light';
+      if (current === lastTheme || rendered.size === 0) return;
+      lastTheme = current;
+      getMermaid()
+        .then(async (mermaid) => {
+          await configure(mermaid);
+          for (const [container, code] of Array.from(rendered)) {
+            if (!container.isConnected) continue;
+            container.textContent = code;
+            try {
+              await renderNode(container, code);
+            } catch (err) {
+              console.error('[mermaid] 主题切换后渲染失败:', err);
+            }
+          }
+        })
+        .catch((err) => console.error('[mermaid] 加载失败:', err));
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+    // View Transitions 页面切换后重新渲染
+    document.addEventListener('astro:after-swap', () => {
+      renderAll().catch((err) => console.error('[mermaid] 渲染错误:', err));
+    });
+
+    renderAll().catch((err) => console.error('[mermaid] 渲染错误:', err));
+  })();
+</script>

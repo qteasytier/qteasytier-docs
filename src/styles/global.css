@@ -609,3 +609,18 @@ starlight-lang-select select {
     padding: 1rem 1rem;
   }
 }
+
+/* ========== Mermaid 图表 ========== */
+.mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 0.25rem 0;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
