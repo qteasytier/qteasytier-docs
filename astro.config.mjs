@@ -56,6 +56,7 @@ export default defineConfig({
             { slug: "instructions/simple-using" },
             { slug: "instructions/quickconnect" },
             { slug: "instructions/secure-mode" },
+            { slug: "instructions/subnet-proxy" },
             { slug: "instructions/web-dashboard" },
           ],
         },

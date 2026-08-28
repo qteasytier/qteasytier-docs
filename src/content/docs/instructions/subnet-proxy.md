@@ -63,7 +63,7 @@ nodeA <--> nodeB <-.-> id1
 
 使用 `自定义路由` 后，只有该参数配置的网段才会进入虚拟网，如果该参数后的列表为空，则 QtEasyTier 不会处理任何非虚拟网网段的流量。例如：我只想将 虚拟网中的 192.168.1.1 和192.168.1.88 两台设备的流量进行子网代理，可以添加如下参数。
 
-![自定义路由](/images/instructions/subnet-proxy/manual-route.png)
+![自定义路由](/images/instructions/subnet-proxy/manual-routes.png)
 
 添加自定义路由后，则该节点上仅会将你自定义的网段的流量交由虚拟网处理，不会再自动传播其他节点的子网路由。
 
