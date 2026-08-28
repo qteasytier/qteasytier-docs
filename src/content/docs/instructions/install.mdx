@@ -9,6 +9,17 @@ import DownloadCards from '../../../components/DownloadCards.astro';
 
 <DownloadCards />
 
+**对于 Arch 系用户，QtEasyTier 在 Arch Linux / Manjaro 发行版下可用，可以通过 AUR 进行安装**
+
+```shell
+# 安装 AUR 工具（以 yay 为例子, Arch 下要添加 archlinuxcn 源）
+sudo pacman -Syu && sudo pacman yay
+
+# 安装 QtEasyTier（二选一）
+yay -S qteasytier-bin  # 直接下载可执行程序
+yay -S qteasytier      # 从源码构建
+```
+
 ## 安装说明
 ### Windows 系统
 - 系统支持：Windows 10/11 (Windows 10要求1809以上版本，低于此版本不保证兼容性)
@@ -23,28 +34,17 @@ import DownloadCards from '../../../components/DownloadCards.astro';
 ```sh
 .\DaemonInstaller.exe stop
 .\DaemonInstaller.exe uninstall
-::;
+:::
 
 
 ### Linux 系统
 - 环境要求：Qt Framework 版本要大于等于 6.8，使用 systemd 作为系统服务管理器
-- 安装包系统支持：Debian13 / Ubuntu 26.04 及以上
+- 安装包系统支持：Debian13 / Ubuntu 26.04 / Deepin 25 及以上
 
 :::tip
 由于 QtEasyTier 对 Qt 版本要求较高，提供的安装包无法在Ubuntu24.04、Debian 12等较低版本的环境直接安装。
 然而，对于低版本或者非 Debian 系发行版的用户，您可以自行安装合适版本的 Qt 运行时后从源码编译安装 QtEasyTier
 :::
-
-#### 对于 Arch 系用户
-QtEasyTier 在 Arch Linux / Manjaro 发行版下可用，可以通过 AUR 进行安装
-```shell
-# 安装 AUR 工具（以 yay 为例子, Arch 下要添加 archlinuxcn 源）
-sudo pacman -Syu && sudo pacman yay
-
-# 安装 QtEasyTier（二选一）
-yay -S qteasytier-bin  # 直接下载可执行程序
-yay -S qteasytier      # 从源码构建
-```
 
 ---
 :::tip
