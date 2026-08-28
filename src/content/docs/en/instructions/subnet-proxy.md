@@ -8,21 +8,7 @@ title: Subnet Proxy (Point-to-Network)
 
 Assume the network topology is as follows: node B wants to share the subnet 192.168.1.0/24 it can access with other nodes.
 
-```mermaid
-flowchart LR
-
-subgraph Node A IP 22.1.1.1
-nodeA[EasyTier<br/>10.144.144.1]
-end
-
-subgraph Node B
-nodeB[EasyTier<br/>10.144.144.2]
-end
-
-id1[[192.168.1.0/24]]
-
-nodeA <--> nodeB <-.-> id1
-```
+![子网代理拓扑](/images/instructions/subnet-proxy/example.png)
 
 Node B only needs to click the "Add Proxy Subnet" button on the Network Configuration -> Advanced Settings -> Network Services page to configure it.
 

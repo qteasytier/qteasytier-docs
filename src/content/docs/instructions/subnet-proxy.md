@@ -8,21 +8,8 @@ title: 子网代理（点对网）
 
 假设网络拓扑如下，节点 B 想将其可访问的子网 192.168.1.0/24 共享给其他节点。
 
-```mermaid
-flowchart LR
+![子网代理拓扑](/images/instructions/subnet-proxy/example.png)
 
-subgraph 节点 A IP 22.1.1.1
-nodeA[EasyTier<br/>10.144.144.1]
-end
-
-subgraph 节点 B
-nodeB[EasyTier<br/>10.144.144.2]
-end
-
-id1[[192.168.1.0/24]]
-
-nodeA <--> nodeB <-.-> id1
-```
 则 B 节点只需要在 网络配置->高级设置->网络服务页面点击“添加代理子网”按钮即可进行相关设置。
 
 ![添加代理子网](/images/instructions/subnet-proxy/add-subnet.png)
