@@ -49,11 +49,11 @@ The EasyTier Connector tool adopts a minimal design with no complex UI — it re
 1. Double-click the icon to open EasyTier Connector; the program icon will appear in the system tray (note: not the EasyTier main program icon).
 2. Right-click the icon and select **Set Connection Address & Key** in the popup menu, then enter the relevant information.
     - For the open-source EasyTier Web Console, you need to enter the config delivery service address, port, and username. Example format:
-    ```url
+    ```text
     udp://example.qtet.cn:22020/username
     ```
     - For the EasyTier Pro cross-network service, you need to enter the config delivery service address/key and enable secure mode. Example format:
-    ```url
+    ```text
     tcp://et-web.console.easytier.net:22020/etk_xxxxxx
     ```
     ![set-info](/images/instructions/web-dashboard/set-info.png)

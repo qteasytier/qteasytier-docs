@@ -49,11 +49,11 @@ EasyTier Connector 工具采用极简化设计，没有复杂的 UI 界面，依
 1. 双击图标打开 EasyTier Connector 工具，会在系统托盘中显示程序图标（注意不是 EasyTier 主程序的图标）
 2. 右键图标，在弹出的菜单中选择 **设置连接地址与密钥**，输入相关信息。
     - 对于开源 EasyTier Web 控制台，你需要输入 Web 控制台的配置下发端地址、端口与用户名。格式示例如下
-    ```url
+    ```text
     udp://example.qtet.cn:22020/username
     ```
     - 对于 EasyTier Pro 异地组网服务，你需要输入 Web 控制台的配置下发端地址/密钥，并且要开启安全模式。格式示例如下
-    ```url
+    ```text
     tcp://et-web.console.easytier.net:22020/etk_xxxxxx
     ```
     ![set-info](/images/instructions/web-dashboard/set-info.png)
