@@ -4,11 +4,28 @@
     - name: sync to gitee
       imports:
         - https://cnb.cool/myqfeng/keys/-/blob/main/gitee.yml
+      runner:
+        cpus: 2
       stages:
         - name: sync to gitee
           image: tencentcom/git-sync
           settings:
             target_url: https://gitee.com/qteasytier/qteasytier-docs.git
+            auth_type: https
+            username: ${GIT_USERNAME}
+            password: ${GIT_ACCESS_TOKEN}
+            push_tags: true
+            force: true
+    - name: sync to github
+      imports:
+        - https://cnb.cool/myqfeng/keys/-/blob/main/github.yml
+      runner:
+        cpus: 2
+      stages:
+        - name: sync to github
+          image: tencentcom/git-sync
+          settings:
+            target_url: https://github.com/qteasytier/qteasytier-docs.git
             auth_type: https
             username: ${GIT_USERNAME}
             password: ${GIT_ACCESS_TOKEN}

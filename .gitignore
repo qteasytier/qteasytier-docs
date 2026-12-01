@@ -24,3 +24,7 @@ pnpm-debug.log*
 
 design-system/
 .claude
+.workbuddy
+.codebuddy
+.dsh
+.opencode
